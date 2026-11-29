@@ -1,0 +1,97 @@
+{
+  "updated_at": "2026-11-29",
+  "items": [
+    {
+      "id": "previc-fomento-2026",
+      "section": "noticias",
+      "category": "Previdência",
+      "date": "2026-10-26",
+      "source": "PREVIC",
+      "title": "Plano Nacional de Fomento da Previdência Complementar",
+      "summary": "PREVIC institui plano estratégico para o período 2027–2030, com 28 propostas voltadas à expansão, modernização e fortalecimento dos fundos de pensão.",
+      "url": "https://www.gov.br/previc/pt-br/noticias/plano-nacional-de-fomento-entra-em-vigor-com-publicacao-da-portaria-previc-no-dou"
+    },
+    {
+      "id": "susep-resseguro-2026",
+      "section": "noticias",
+      "category": "Seguros",
+      "date": "2026-11-13",
+      "source": "SUSEP",
+      "title": "SUSEP abre consulta pública sobre regras de resseguro",
+      "summary": "Propostas buscam aperfeiçoar o reconhecimento de garantias e o tratamento do risco de crédito nas operações de resseguro e retrocessão.",
+      "url": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/orgaos-colegiados/crsnsp/acesso-a-informacao/noticias/susep-abre-consulta-publica-sobre-tratamento-prudencial-das-operacoes-de-resseguro-e-retrocessao"
+    },
+    {
+      "id": "susep-corretores-2026",
+      "section": "noticias",
+      "category": "Regulação",
+      "date": "2026-11-09",
+      "source": "SUSEP",
+      "title": "Atualização das regras para corretores de seguros",
+      "summary": "Consulta Pública nº 18/2026 propõe consolidar e atualizar as regras de habilitação profissional, registro e atuação dos corretores de seguros.",
+      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias/2026/novembro/susep-coloca-em-consulta-publica-proposta-de-atualizacao-das-regras-para-corretores-de-seguros"
+    },
+    {
+      "id": "iba-forum-longevidade-2026",
+      "section": "noticias",
+      "category": "Comunidade atuarial",
+      "date": "2026-11-27",
+      "source": "IBA",
+      "title": "IBA realiza o 2º Fórum de Longevidade",
+      "summary": "Encontro promove discussões sobre longevidade, inovação e os desafios para a atuação atuarial diante das transformações demográficas.",
+      "url": "https://atuarios.org.br/2o-forum-longevidade/"
+    },
+    {
+      "id": "curso-planejamento-2026",
+      "section": "eventos",
+      "category": "Curso online",
+      "date": "2026-12-12",
+      "source": "IBA",
+      "title": "Planejamento Financeiro e Tipos de Investimentos",
+      "summary": "Formação sobre planejamento financeiro, previdência privada, renda fixa, fundos, ações e mercados globais.",
+      "time": "8h30 às 12h30",
+      "url": "https://atuarios.org.br/proximos-eventos/"
+    },
+    {
+      "id": "insurance-economics-2026",
+      "section": "eventos",
+      "category": "Treinamento executivo",
+      "date": "2026-12-15",
+      "source": "IBA",
+      "title": "Insurance Economics: O mercado diante dos juros",
+      "summary": "Discussões sobre IFRS 17, IFRS 9, IAS 36, gestão de ativos e passivos, curvas de desconto e impactos dos juros na solvência.",
+      "time": "9h às 13h",
+      "url": "https://atuarios.org.br/proximos-eventos/?cod=81"
+    },
+    {
+      "id": "revista-atuaria-11-2026",
+      "section": "publicacoes",
+      "category": "Revista técnica",
+      "date": "2026-08-14",
+      "source": "IBA",
+      "title": "Revista Brasileira de Atuária – Edição nº 11",
+      "summary": "Edição com destaque para o mutualismo regulamentado, a Lei nº 15.040/2024 e os impactos do novo marco legal dos seguros na prática atuarial.",
+      "url": "https://atuarios.org.br/revista-brasileira-de-atuaria-edicao-no-11/"
+    },
+    {
+      "id": "atuaria-ia-2026",
+      "section": "publicacoes",
+      "category": "Pesquisa técnica",
+      "date": "2026-11-01",
+      "source": "IBA",
+      "title": "A Atuária na Era da Inteligência Artificial",
+      "summary": "Pesquisa com profissionais atuariais brasileiros sobre aplicações da inteligência artificial, produtividade, governança e os novos desafios da profissão.",
+      "url": "https://atuarios.org.br/wp-content/uploads/2026/11/A-Atuaria-na-Era-da-Inteligencia-Artificial.pdf"
+    },
+    {
+      "id": "rbrs-edicao-34-2026",
+      "section": "publicacoes",
+      "category": "Revista científica",
+      "date": "2026-01-01",
+      "source": "ENS",
+      "title": "Revista Brasileira de Risco e Seguro – Edição 34",
+      "summary": "Publicação com artigos sobre longevidade, saúde suplementar, redes neurais aplicadas a seguros, riscos cibernéticos e investimentos em planos de benefício definido.",
+      "url": "https://acontece.ens.edu.br/rbrs-traz-nove-artigos-ineditos/"
+    }
+  ]
+}
