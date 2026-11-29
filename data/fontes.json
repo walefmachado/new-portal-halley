@@ -1,0 +1,40 @@
+{
+  "description": "Páginas institucionais monitoradas pelo coletor. O coletor procura feeds RSS/Atom anunciados na própria página e, quando não encontra, identifica links de conteúdo para revisão manual.",
+  "sources": [
+    {
+      "name": "Instituto Brasileiro de Atuária (IBA)",
+      "url": "https://atuarios.org.br/noticias/",
+      "section": "noticias",
+      "category": "Comunidade atuarial",
+      "enabled": true
+    },
+    {
+      "name": "PREVIC",
+      "url": "https://www.gov.br/previc/pt-br/noticias",
+      "section": "noticias",
+      "category": "Previdência",
+      "enabled": true
+    },
+    {
+      "name": "SUSEP",
+      "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/noticias",
+      "section": "noticias",
+      "category": "Seguros e regulação",
+      "enabled": true
+    },
+    {
+      "name": "ANS",
+      "url": "https://www.gov.br/ans/pt-br/assuntos/noticias",
+      "section": "noticias",
+      "category": "Saúde suplementar",
+      "enabled": true
+    },
+    {
+      "name": "Escola de Negócios e Seguros (ENS)",
+      "url": "https://ens.edu.br/noticias",
+      "section": "noticias",
+      "category": "Educação e mercado",
+      "enabled": true
+    }
+  ]
+}
