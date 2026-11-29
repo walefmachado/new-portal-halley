@@ -29,7 +29,7 @@ SKIP_WORDS = ("contato", "sobre", "login", "acessibilidade", "privacidade", "fac
 
 
 def clean_text(value: str) -> str:
-    return re.sub(r"\\s+", " ", value or "").strip()
+    return re.sub(r"\s+", " ", value or "").strip()
 
 
 def parse_date(value: str | None) -> str | None:
@@ -178,7 +178,7 @@ def main() -> int:
         "errors": errors
     }
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Gravados {len(payload['items'])} candidato(s) em {OUTPUT_FILE}")
     return 0
 
