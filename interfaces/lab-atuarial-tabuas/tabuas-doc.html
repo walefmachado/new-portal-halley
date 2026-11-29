@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação do Estudo de Aderência Biométrica | MATEMÁTICA ATUARIAL</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+    margin: 0;
+    background: #f4f7f6;
+    color: #263746;
+    font: 15px/1.6 'Roboto', system-ui, sans-serif;
+}
+
+/* Cabeçalho no padrão do portal */
+header {
+    background: linear-gradient(125deg, #002b55, #003366);
+    color: #fff;
+    padding: 40px max(24px, calc((100% - 1052px) / 2));
+    border-bottom: 5px solid #ffbc13;
+}
+header .eyebrow {
+    color: #ffcf55;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 750;
+    letter-spacing: .15em;
+}
+header h1 {
+    font-size: clamp(29px, 4.1vw, 51px);
+    letter-spacing: -.045em;
+    line-height: 1.12;
+    margin: 8px 0 12px;
+}
+header p { color: #e1eaf2; margin: 6px 0; max-width: 670px; }
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #ffbc13;
+    color: #002244;
+    font-weight: 700;
+    text-decoration: none;
+}
+.btn:hover { background: #ffcf55; }
+
+/* Layout */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+nav.toc {
+    position: sticky;
+    top: 16px;
+    background: #fff;
+    border: 1px solid #d9e2e9;
+    border-radius: 15px;
+    padding: 18px;
+}
+nav.toc h2 { font-size: 16px; margin: 0 0 10px; color: #002b55; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a {
+    display: block;
+    padding: 6px 8px;
+    border-radius: 7px;
+    color: #003366;
+    text-decoration: none;
+    font-weight: 500;
+}
+nav.toc a:hover { background: #e8f0f7; }
+
+article { display: grid; gap: 18px; min-width: 0; }
+section {
+    background: #fff;
+    border: 1px solid #d9e2e9;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 43, 85, .045);
+}
+section h2 {
+    font-size: 22px;
+    letter-spacing: -.025em;
+    color: #002b55;
+    margin: 0 0 12px;
+    border-bottom: 3px solid #003366;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+section h3 { font-size: 17px; color: #002b55; margin: 20px 0 8px; }
+section p { margin: 0 0 10px; }
+section ol, section ul { margin: 0; padding-left: 22px; }
+section li { margin-bottom: 8px; }
+section li:last-child { margin-bottom: 0; }
+section .table { margin: 12px 0; }
+code {
+    background: #eaf0f5;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: .92em;
+}
+var { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+a { color: #003366; }
+:focus-visible { outline: 3px solid #ffbc13; outline-offset: 2px; }
+
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #e4eaf0; }
+thead th { background: #eaf0f5; color: #002b55; }
+tbody th { color: #002b55; width: 28%; min-width: 150px; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+
+.note {
+    background: #fff7e5;
+    border: 1px solid #f0d58e;
+    color: #624a12;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+footer {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 24px 24px;
+    color: #647585;
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+    main { grid-template-columns: 1fr; }
+    nav.toc { position: static; }
+}
+@media (max-width: 540px) {
+    main { padding: 12px; }
+    section { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+/* Acréscimos desta página */
+.math { text-align: center; background: #f8fafb; border: 1px solid #e4eaf0; border-radius: 8px; padding: 10px 12px; margin: 10px 0; overflow-x: auto; }
+blockquote { margin: 12px 0; padding: 10px 14px; border-left: 4px solid #ffbc13; background: #f8fafb; color: #34495b; }
+figure { margin: 14px 0; text-align: center; }
+figure img { max-width: 100%; height: auto; border-radius: 8px; }
+figcaption { color: #647585; font-size: 13px; margin-top: 6px; }
+sub, sup { line-height: 0; }
+</style>
+</head>
+<body>
+<header>
+    <div class="eyebrow">Matemática atuarial · Vida e pensões</div>
+    <h1>Documentação do Estudo de Aderência Biométrica</h1>
+    <p>Fundamentos das tábuas de mortalidade e guia técnico da interface: importar a base, escolher tábuas, interpretar os testes de aderência do CPA 031 e ler o ranking.</p>
+    <a class="btn" href="index.html" target="_blank" rel="noopener noreferrer">Abrir as interfaces</a>
+</header>
+
+<main>
+<nav class="toc" aria-label="Nesta página">
+    <h2>Nesta página</h2>
+    <ul>
+        <li><a href="#sobre">Sobre a interface</a></li>
+        <li><a href="#tabuas">1. As tábuas de mortalidade</a></li>
+        <li><a href="#historia">2. O surgimento</a></li>
+        <li><a href="#composicao">3. A composição de uma tábua</a></li>
+        <li><a href="#brasil">4. Tábuas no Brasil</a></li>
+        <li><a href="#classificacao">5. Classificação das tábuas</a></li>
+        <li><a href="#aderencia">6. Estudos de aderência</a></li>
+        <li><a href="#uso">7. Usar a interface</a></li>
+        <li><a href="#metodologia">8. Cálculos e testes</a></li>
+        <li><a href="#limitacoes">9. Decisão e limitações</a></li>
+        <li><a href="#referencias">Referências</a></li>
+    </ul>
+</nav>
+
+<article>
+<section id="sobre">
+    <h2>Sobre a interface</h2>
+    <p>A interface de Estudo de Aderência Biométrica compara a experiência observada de um plano com tábuas biométricas, por meio dos testes citados no Pronunciamento Atuarial CPA 031, do Instituto Brasileiro de Atuária (IBA, 2022). Esta documentação reúne os fundamentos sobre tábuas de mortalidade (seções 1 a 5) e o guia técnico da ferramenta (seções 6 a 9).</p>
+    <ul>
+        <li>Importa uma base de experiência (expostos e óbitos por idade e sexo) em CSV, ou usa uma base fictícia de exemplo.</li>
+        <li>Permite escolher estratificação, nível de significância, testes e tábuas de um catálogo em CSV.</li>
+        <li>Executa testes estatísticos e comparativos e apresenta gráficos e um ranking das tábuas.</li>
+    </ul>
+    <p class="note">A versão atual é um protótipo. O teste atuarial de Montello, também citado no CPA 031, ainda não foi implementado.</p>
+</section>
+
+<section id="tabuas">
+    <h2>1. As tábuas de mortalidade</h2>
+    <p>As tábuas de mortalidade são instrumentos muito utilizados em diversas ciências como a demografia as ciências atuariais por exemplo. Conforme afirma Preston (2001, p.38), a tábua de mortalidade é uma tabela que mostra informações sobre a mortalidade de uma coorte. Em sua forma clássica, a primeira coluna desta tabela representa a idade (em anos) de uma coorte e todas as outras colunas representam funções relacionadas à mortalidade, como o número de sobreviventes em determinadas idades, taxas de mortalidade por idade, mortes em intervalos de idade etc. A tábua de mortalidade, também conhecida na literatura como tábua de vida, é uma maneira de modelar a mortalidade de uma coorte.</p>
+    <p>As tábuas de mortalidade nos informam:</p>
+    <ul>
+        <li>Idade (em anos) de uma coorte</li>
+        <li>O número de sobreviventes em determinadas idades</li>
+        <li>Taxas de mortalidade por idade</li>
+        <li>Mortes em intervalos de idade etc</li>
+    </ul>
+    <p style="margin-top:12px">Apenas para ilustrar a importância deste tipo de instrumento, é através dele que se obtém as informações sobre a expectativa de vida em determinada idade. Estas por sua vez, são utilizadas para realizar projeções populacionais e com isso, é possível discutir por exemplo, os atuais problemas previdenciários. Além disso, é conveniente lembrar que muitos produtos atuariais têm seus cálculos baseados nas informações presentes nas tábuas de mortalidade.</p>
+</section>
+
+<section id="historia">
+    <h2>2. O surgimento</h2>
+    <p>A história das tábuas de mortalidade se relaciona com a própria história do risco, que por sua vez contempla o desenvolvimento da estatística e as teorias da probabilidade. Entretanto, nem sempre a estatística foi relacionada com a demografia. Antes do século XVI por exemplo, estas eram disciplinas totalmente separadas.</p>
+    <p>Em 1662 foi publicado o livro <em>Observações naturais e políticas sobre os registros de óbito</em>, cujo autor era John Graunt, um comerciante inglês. Graunt reuniu dados de nascimentos e mortes em Londres no período entre 1604 e 1661, e além destes dados seu livro trouxe suas interpretações. A obra de Graunt foi de extrema importância para o desenvolvimento do cálculo das probabilidades e para os métodos de amostragem.</p>
+    <p>Como bom comerciante, o principal objetivo de Graunt era saber quantas pessoas haviam em Londres e suas características, como sexo, idade, religião, estado, profissão etc. e assim, possivelmente elaborar estratégias para seus negócios. Dados sobre nascimentos e mortes já eram registrados pela igreja há muito tempo mas não eram disponibilizados.</p>
+    <p>No século XVII Londres enfrentava um processo significativo de crescimento econômico e populacional. Assim, Graunt percebeu que suas estatísticas representavam apenas uma pequena parte de todos os nascimentos e mortes que ocorriam. Ainda assim, ele conseguiu chegar a muitas conclusões sobre seus dados, com a maior precisão possível que seus conhecimentos e ferramental permitiam na época. Este tipo de análise é conhecida atualmente como inferência estatística, que consiste em inferir uma estimativa para uma população com base em uma amostra.</p>
+    <figure>
+        <img src="assets/img/tabua-graut.png" alt="Representação do trabalho de Graunt">
+        <figcaption>Fonte: Desafio aos Deuses, p.94</figcaption>
+    </figure>
+    <p>Graunt, mesmo sem saber, foi considerado como um dos cocriadores da ciência estatística devido a importância de seu trabalho. Uma curiosidade sobre a palavra estatística é que sua etimologia nos mostra que seu significado é uma análise de fatos quantitativos sobre o Estado.</p>
+    <p>Outro personagem de extrema importância tanto para a história da administração do risco quanto para outras ciências como a astronomia, foi o cientista Edmund Halley. No final do século XVII, Halley realizou um estudo mais aprofundado do que Graunt havia feito. Umas das especificidades de seu trabalho é que ele decompõe os dados populacionais em uma distribuição etária. De acordo com Halley, essa tabela gerava informações úteis até para o governo, como por exemplo o número de homens aptos a prestar serviço militar. Além disso, a tabela informava sobre qual a probabilidade de uma pessoa de idade <var>x</var> morrer após algum número de anos, em outras palavras, sua tabela já apresentava os cálculos de esperança de vida em cada idade.</p>
+    <p>Dessa forma, a tabela de Halley se tornou de fundamental importância para o mercado de seguros. Com as probabilidades de vida e morte de cada idade era possível então precificar de maneira economicamente justa produtos atuariais, como seguros de vida e anuidades. As tabelas que continham as expectativas de vida desenvolvidas por Halley foram publicadas em 1693, entretanto, apenas um século mais tarde os governos e as seguradoras passaram a considerá-las em seus cálculos. Sua utilização prévia poderia ter evitado problemas econômicos para os governos, relacionados a previdência.</p>
+</section>
+
+<section id="composicao">
+    <h2>3. A composição de uma tábua de mortalidade</h2>
+    <p>As tábuas de mortalidade são tabelas compostas por dez colunas, em que a primeira delas é a coluna das idades. Devido à algumas diferenças comportamentais e, em alguns casos até biológicas, existem tábuas de mortalidade que diferem o sexo feminino e masculino. Ou seja, mulheres e homens atravessam ao longo da vida, diferentes riscos de morte em todas as idades. Isso justifica a diferença de preços em produtos atuariais para ambos os sexos. Mesmo com tais diferenças, existem tábuas de mortalidade que são construídas sem diferenciar o gênero.</p>
+    <p>A segunda coluna de uma tábua de mortalidade é a probabilidade de morte à idade <var>x</var> e <var>x</var>+<var>n</var>, representada por <sub>n</sub>q<sub>x</sub>. É calculada através da relação entre o número de óbitos observados no intervalo de idade <var>x</var> e <var>x</var>+<var>n</var>, representado por (<sub>n</sub>D<sub>x</sub>) e o total da população neste intervalo de idade, representado por <sub>n</sub>l<sub>x</sub>. Ou seja:</p>
+    <div class="math"><sub>n</sub>q<sub>x</sub> = <sub>n</sub>D<sub>x</sub> / <sub>n</sub>l<sub>x</sub></div>
+    <p>Outra coluna importante é a que diz respeito ao tempo médio vivido no intervalo etário pelos que morreram no intervalo <var>x</var> e <var>x</var>+<var>n</var>, representado por <sub>n</sub>a<sub>x</sub>. É encontrado através da divisão do total do número de pessoas-ano vividos no intervalo <var>x</var> e <var>x</var>+<var>n</var> pelo total pessoas que morreram neste mesmo intervalo, ou seja:</p>
+    <div class="math"><sub>n</sub>a<sub>x</sub> = <sub>n</sub>L<sub>x</sub> / <sub>n</sub>D<sub>x</sub></div>
+    <p>Para o cálculo da coluna anterior, é necessário a coluna <sub>n</sub>L<sub>x</sub>, que representa o número de pessoas-anos que viveram entre as idades <var>x</var> e <var>x</var>+<var>n</var>. Esta é uma coorte hipotética que significa tempo a ser vivido pelos sobreviventes da coorte na idade x, entre esta idade e o início do próximo grupo etário. Então:</p>
+    <div class="math"><sub>n</sub>L<sub>x</sub> = n · <sub>n</sub>l<sub>x+n</sub> + <sub>n</sub>A<sub>x</sub></div>
+    <p>em que <sub>n</sub>A<sub>x</sub> representa o número de pessoas-ano vividos no intervalo pelos membros da coorte que morreram neste intervalo.</p>
+    <p>Assim, uma maneira de se obter <sub>n</sub>D<sub>x</sub> é então:</p>
+    <div class="math"><sub>n</sub>D<sub>x</sub> = L<sub>x</sub> − L<sub>x+t</sub></div>
+    <p>A próxima coluna representa o tempo a ser vivido da coorte de idade x até que esta coorte se extinga, representada por <var>T</var><sub>x</sub>. É o número de pessoas-ano vividos a partir da idade x. É calculada por:</p>
+    <div class="math">T<sub>x</sub> = Σ L<sub>x+t</sub></div>
+    <p>Por fim, com todas as colunas anteriores é possível agora calcular a esperança de vida à idade x, representada por <var>e</var>°<sub>x</sub>:</p>
+    <div class="math">e°<sub>x</sub> = T<sub>x</sub> / l<sub>x</sub></div>
+    <p>A união destas seis colunas resulta nas tábuas de mortalidade atualmente utilizadas para diferentes áreas da ciência. Abaixo segue uma pequena da tábua completa de mortalidade - Ambos os Sexos - 2016, do Brasil disponibilizada pelo IBGE.</p>
+    <div class="table">
+    <table>
+        <thead><tr><th>Idade</th><th><sub>n</sub>q<sub>x</sub> × 1000</th><th><sub>n</sub>D<sub>x</sub></th><th>l<sub>x</sub></th><th><sub>n</sub>L<sub>x</sub></th><th>T<sub>x</sub></th><th>e°<sub>x</sub></th></tr></thead>
+        <tbody>
+            <tr><td>20</td><td>1,380</td><td>135</td><td>97665</td><td>97598</td><td>5611172</td><td>57,5</td></tr>
+            <tr><td>21</td><td>1,477</td><td>144</td><td>97530</td><td>97458</td><td>5513574</td><td>56,5</td></tr>
+            <tr><td>22</td><td>1,543</td><td>150</td><td>97386</td><td>97311</td><td>5416116</td><td>55,6</td></tr>
+            <tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p style="margin-top:12px">Normalmente as tábuas de mortalidade disponibilizadas não exibem as funções <sub>n</sub>a<sub>x</sub>, <sub>n</sub>m<sub>x</sub> e <sub>n</sub>p<sub>x</sub>. Obs.: <sub>n</sub>p<sub>x</sub> = 1 − <sub>n</sub>q<sub>x</sub>.</p>
+    <p>Em demografia, as probabilidades de morte entre uma pessoa de idade <var>x</var> e <var>x</var>+<var>n</var> anos (<sub>n</sub>q<sub>x</sub>) normalmente são multiplicadas por mil afim de que os valores se tornem mais interpretáveis. Por exemplo, na tabela acima a cada mil pessoas entre 20 e 21 anos, a ocorrência de morte era de 1,38 pessoas no ano de 2016. Entretanto, para cálculos atuariais, estes devem continuar sendo valores probabilísticos e, então, a interpretação seria: a probabilidade de uma pessoa de 21 anos morrer antes de completar 22 anos, segundo esta tabela é de 1,380/1000 = 0,00138, o que significa (por obviedade) que a probabilidade dessa mesma pessoa chegar viva aos 22 anos é de 1 − 0,00138 = 0,99862 = <sub>1</sub>p<sub>22</sub>.</p>
+    <p>Uma observação a ser feita é que a construção de uma tábua de mortalidade é muito parecida com a construção das tabelas que atuários antigamente utilizavam, devido a impotência computacional, para realizar as técnicas de comutação.</p>
+</section>
+
+<section id="brasil">
+    <h2>4. Tábuas de mortalidade no Brasil</h2>
+    <p>As tábuas de mortalidade no Brasil são construídas e disponibilizadas anualmente pelo Instituto Brasileiro de Geografia e Estatística - IBGE desde o ano de 1999, em cumprimento ao Artigo 2º do Decreto Presidencial nº 3.266, de 29 de novembro de 1999:</p>
+    <blockquote>“Art. 2°. Compete ao IBGE publicar, anualmente, até o dia primeiro de dezembro, no Diário Oficial da União, a tábua completa de mortalidade para o total da população brasileira referente ao ano anterior."</blockquote>
+    <p>De acordo com o IBGE, nas tábuas de mortalidade guardam informações de condições sociais da população, como sanitárias, de saúde e de segurança. Assim, este material também tem sua importância para o desenvolvimento de políticas sociais voltadas a sociedade.</p>
+    <p>Em cada divulgação feita pelo IBGE, também está contida a interpretação dos resultados. Além disso, o instituto também disserta sobre a evolução da mortalidade no Brasil e traz alguns resultados separados por estados brasileiros.</p>
+</section>
+
+<section id="classificacao">
+    <h2>5. Classificação das tábuas de mortalidade</h2>
+    <p>Algumas tábuas de mortalidade são construídas sob a organização de alguns aspectos específicos da população estudada, como sexo, tipo de seguro, grupo de risco etc., e além disso por diferentes métodos. Assim, tábuas de mortalidade são classificadas de acordo com algumas dessas especificidades.</p>
+    <p>As <strong>tábuas contemporâneas</strong> são tábuas cuja população é fictícia, normalmente 100.000 indivíduos e é sujeita as condições de mortalidade observadas para cada idade num determinado período de tempo. Se as informações são referentes a um único ano de calendário, define-se tábuas anuais. Se as probabilidades são construídas com base na média de dois ou mais anos, denomina-se tábuas plurianuais.</p>
+    <p>As <strong>tábuas geracionais</strong>, também chamadas de longitudinais, têm suas probabilidades calculadas com base num grupo de indivíduos (coorte) nascidos no mesmo ano. Para que isso aconteça, deve-se acompanhar estes indivíduos desde o seus nascimentos até as suas mortes.</p>
+    <p>Uma outra classificação refere-se à forma com que estão dispostos os intervalos de idade na tábua. <strong>Tábuas completas</strong> contém dados para cada idade singular, desde o nascimento até o limite superior. <strong>Tábuas abreviadas</strong> formam grupos de idade.</p>
+    <p>Há também a classificação por idades de seleção. <strong>Tábuas selecionadas</strong> são tábuas em que as probabilidades são realizadas considerando a idade do indivíduo. <strong>Tábuas finais</strong> "correspondem à última coluna de uma tábua selecionada, ou seja, aquela em que se admite que a duração (ou período de seleção) deixa de ter efeito sobre a mortalidade" (Bravo, 2007).</p>
+    <p>Quanto ao tempo, as tábuas também podem ser <strong>estáticas</strong>, ou seja, todas as funções da tábua dizem respeito apenas a idade x. E ainda, podem ser <strong>tábuas dinâmicas</strong>, que as funções são indexadas, em linha, pela idade biológica e, em coluna, pelo ano de calendário (tempo cronológico).</p>
+</section>
+
+<section id="aderencia">
+    <h2>6. Estudos de aderência de tábuas biométricas</h2>
+    <p>Segundo o CPA 031, um estudo de aderência verifica a proximidade entre os eventos observados e os estimados pelas hipóteses atuariais. As tábuas usadas na avaliação de um plano devem ter a aderência atestada em estudo específico, feito pelo atuário do plano. O pronunciamento trata de entidades fechadas de previdência complementar e regimes próprios, mas admite uso em outros contextos. A interface trata apenas de mortalidade.</p>
+    <div class="table">
+    <table>
+        <thead><tr><th>Conceito</th><th>Definição</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Expostos ao risco (<var>n</var><sub><var>x</var></sub>)</th><td>Indivíduos sujeitos ao evento estudado, em cada idade.</td></tr>
+            <tr><th scope="row">Eventos observados (<var>d</var><sub><var>x</var></sub>)</th><td>Óbitos efetivamente ocorridos entre os expostos.</td></tr>
+            <tr><th scope="row">Eventos esperados (<var>E</var><sub><var>x</var></sub>)</th><td>Óbitos que ocorreriam se o grupo seguisse exatamente a tábua: <var>E</var><sub><var>x</var></sub> = <var>n</var><sub><var>x</var></sub> · <var>q</var><sub><var>x</var></sub>.</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <h3>Etapas recomendadas e onde estão na interface</h3>
+    <div class="table">
+    <table>
+        <thead><tr><th>Etapa do estudo</th><th>Na interface</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Período histórico</th><td>Campo “Período” da Etapa 2 (informativo); o período efetivo é o da base importada.</td></tr>
+            <tr><th scope="row">Expostos e eventos observados</th><td>Importação da base por idade e sexo (Etapa 1).</td></tr>
+            <tr><th scope="row">Consistência dos dados</th><td>Validação do CSV na importação (Etapa 1).</td></tr>
+            <tr><th scope="row">Tábuas a testar</th><td>Catálogo de tábuas (Etapa 3).</td></tr>
+            <tr><th scope="row">Testes de aderência</th><td>Testes e nível de significância (Etapa 2).</td></tr>
+            <tr><th scope="row">Recomendações do atuário</th><td>Responsabilidade do atuário; a interface apresenta resultados e ranking (Etapa 4).</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <h3>Testes de hipótese</h3>
+    <p>Os testes estatísticos partem de H<sub>0</sub>, de que a tábua é aderente à massa, e H<sub>1</sub>, de que não é. O <strong>erro do tipo I</strong> é rejeitar H<sub>0</sub> sendo ela verdadeira, e sua probabilidade é o nível de significância α. O <strong>erro do tipo II</strong> é não rejeitar H<sub>0</sub> sendo ela falsa; reduzir α aumenta essa chance. O CPA recomenda α ≤ 5%, fixado antes da análise dos dados.</p>
+    <p>O <strong>p-valor</strong> é a probabilidade de obter uma estatística tão extrema quanto a observada, supondo H<sub>0</sub> verdadeira; rejeita-se H<sub>0</sub> quando <var>p</var> &lt; α. Dois cuidados do CPA: um teste não “aceita” a tábua, apenas indica que não há elementos para rejeitá-la; e o p-valor não é a probabilidade de H<sub>0</sub> ser verdadeira, logo não serve para classificar tábuas.</p>
+</section>
+
+<section id="uso">
+    <h2>7. Usar a interface</h2>
+    <h3>Etapa 1 – Base de experiência</h3>
+    <p>Importe um CSV (separador “;” ou “,”) ou arraste-o para a área de importação. A página inicia com uma base fictícia de exemplo, só para demonstração, que pode ser restaurada por botão.</p>
+    <div class="table">
+    <table>
+        <thead><tr><th>Coluna</th><th>Descrição</th></tr></thead>
+        <tbody>
+            <tr><th scope="row"><code>idade</code></th><td>Idade observada.</td></tr>
+            <tr><th scope="row"><code>expostos_masculino</code></th><td>Expostos masculinos.</td></tr>
+            <tr><th scope="row"><code>obitos_masculino</code></th><td>Óbitos masculinos.</td></tr>
+            <tr><th scope="row"><code>expostos_feminino</code></th><td>Expostos femininos.</td></tr>
+            <tr><th scope="row"><code>obitos_feminino</code></th><td>Óbitos femininos.</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p style="margin-top:12px">A importação verifica as colunas, valores numéricos não negativos, idades repetidas e óbitos maiores que expostos. Em caso de erro, a linha é indicada e a base anterior é mantida. Com separador “;”, decimais com vírgula são aceitos.</p>
+    <h3>Etapa 2 – Configuração</h3>
+    <ul>
+        <li><strong>Estratificação:</strong> separada por sexo, apenas masculino, apenas feminino ou agrupada.</li>
+        <li><strong>Nível de significância:</strong> 1%, 5% ou 10%.</li>
+        <li><strong>Testes:</strong> qualquer combinação dos nove testes da seção 8. A interface avisa se faltar um teste estatístico ou um comparativo, pois o CPA recomenda ao menos um de cada.</li>
+        <li><strong>Fenômeno, período e população:</strong> informativos nesta versão; o cálculo usa a mortalidade da base.</li>
+    </ul>
+    <h3>Etapa 3 – Tábuas biométricas</h3>
+    <p>O catálogo vem de um CSV com a coluna <code>idade</code> e uma coluna de <var>q</var><sub><var>x</var></sub> por tábua, com busca, filtro por sexo, seleção em lote e importação de outro catálogo no mesmo formato.</p>
+    <ul>
+        <li>O sexo é inferido pelo sufixo do nome (<code>_f</code>, <code>_m</code>). Tábuas sem sufixo são unissex e testadas contra cada sexo, ou contra a base agrupada.</li>
+        <li>Idades com taxa vazia, igual a 0 ou maior ou igual a 1 ficam sem taxa e são excluídas do teste dessa tábua.</li>
+        <li>Colunas com valores maiores que 1 são lidas como por mil (‰) e identificadas no catálogo para conferência.</li>
+        <li>Na estratificação agrupada, tábuas por sexo só entram com as versões masculina e feminina selecionadas; as taxas são ponderadas pelos expostos de cada sexo.</li>
+    </ul>
+    <h3>Etapa 4 – Resultados</h3>
+    <ul>
+        <li><strong>Resumo:</strong> contagens, melhor resultado, gráfico e quadro comparativo.</li>
+        <li><strong>Testes estatísticos:</strong> estatística, graus de liberdade (ou <var>n</var>), p-valor e conclusão por tábua e grupo.</li>
+        <li><strong>Gráficos detalhados:</strong> óbitos observados e esperados por idade, taxas (escala logarítmica) e distribuição acumulada dos óbitos.</li>
+        <li><strong>Comparação e ranking:</strong> tábuas ordenadas em cada grupo, com a faixa de idades usada e a síntese dos testes.</li>
+    </ul>
+</section>
+
+<section id="metodologia">
+    <h2>8. Cálculos e testes</h2>
+    <p>Para cada tábua e grupo, e cada idade <var>x</var> com expostos e taxa válida, calcula-se <var>E</var><sub><var>x</var></sub> = <var>n</var><sub><var>x</var></sub> · <var>q</var><sub><var>x</var></sub>. Sejam <var>O</var> = Σ <var>d</var><sub><var>x</var></sub> e <var>E</var> = Σ <var>E</var><sub><var>x</var></sub> os totais observado e esperado.</p>
+    <p><strong>Agrupamento.</strong> Nos testes χ², Z, T e de logverossimilhança, as idades são acumuladas em ordem crescente até a frequência esperada do grupo chegar a 5; a sobra final vai para o último grupo. Com <var>k</var> grupos <var>g</var>, usam-se <var>O</var><sub><var>g</var></sub>, <var>E</var><sub><var>g</var></sub>, <var>n</var><sub><var>g</var></sub> e <var>V</var><sub><var>g</var></sub> = Σ <var>E</var><sub><var>x</var></sub>(1 − <var>q</var><sub><var>x</var></sub>), a variância esperada dos óbitos.</p>
+    <div class="table">
+    <table>
+        <thead><tr><th>Teste</th><th>Estatística</th><th>Graus de liberdade</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Qui-quadrado, uma amostra</th><td>χ² = Σ<sub>g</sub> (<var>O</var><sub>g</sub> − <var>E</var><sub>g</sub>)² / <var>E</var><sub>g</sub></td><td><var>k</var></td></tr>
+            <tr><th scope="row">Qui-quadrado, duas amostras independentes</th><td>χ² da tabela 2 × <var>k</var> (óbitos observados e esperados por grupo), com frequência esperada de cada célula = total da linha × total da coluna / total geral</td><td><var>k</var> − 1</td></tr>
+            <tr><th scope="row">Kolmogorov-Smirnov, uma amostra</th><td><var>D</var> = máx<sub>x</sub> | <var>F</var><sub>O</sub>(<var>x</var>) − <var>F</var><sub>E</sub>(<var>x</var>) |, com <var>F</var><sub>O</sub>(<var>x</var>) = Σ<sub>y ≤ x</sub> <var>d</var><sub>y</sub> / <var>O</var> e <var>F</var><sub>E</sub>(<var>x</var>) = Σ<sub>y ≤ x</sub> <var>E</var><sub>y</sub> / <var>E</var>; <var>p</var> ≈ 2 Σ<sub>j≥1</sub> (−1)<sup>j−1</sup> e<sup>−2j²λ²</sup>, λ = <var>D</var>√<var>n</var></td><td><var>n</var> = <var>O</var></td></tr>
+            <tr><th scope="row">Kolmogorov-Smirnov, duas amostras independentes</th><td>Mesma <var>D</var>, com <var>n</var><sub>1</sub> = <var>O</var>, <var>n</var><sub>2</sub> = <var>E</var> arredondado e λ = <var>D</var>√(<var>n</var><sub>1</sub><var>n</var><sub>2</sub> / (<var>n</var><sub>1</sub> + <var>n</var><sub>2</sub>))</td><td><var>n</var><sub>1</sub>, <var>n</var><sub>2</sub></td></tr>
+            <tr><th scope="row">Teste Z</th><td><var>Z</var> = (<var>O</var> − <var>E</var>) / √(Σ<sub>g</sub> <var>V</var><sub>g</sub>), p-valor bilateral pela normal</td><td>—</td></tr>
+            <tr><th scope="row">Teste T</th><td><var>t</var> = <var>r̄</var> / (<var>s</var><sub>r</sub> / √<var>k</var>), com resíduos padronizados <var>r</var><sub>g</sub> = (<var>O</var><sub>g</sub> − <var>E</var><sub>g</sub>) / √<var>V</var><sub>g</sub></td><td><var>k</var> − 1</td></tr>
+            <tr><th scope="row">Logverossimilhança</th><td><var>G</var> = 2 Σ<sub>g</sub> [ℓ(<var>q̂</var><sub>g</sub>) − ℓ(<var>q</var><sub>g</sub>)], com ℓ(<var>q</var>) = <var>O</var><sub>g</sub> ln <var>q</var> + (<var>n</var><sub>g</sub> − <var>O</var><sub>g</sub>) ln(1 − <var>q</var>), <var>q̂</var><sub>g</sub> = <var>O</var><sub>g</sub> / <var>n</var><sub>g</sub> e <var>q</var><sub>g</sub> = <var>E</var><sub>g</sub> / <var>n</var><sub>g</sub></td><td><var>k</var></td></tr>
+            <tr><th scope="row">Desvio quadrático médio (DQM)</th><td>DQM = (1/<var>m</var>) Σ<sub>x</sub> (<var>d</var><sub>x</sub> / <var>n</var><sub>x</sub> − <var>q</var><sub>x</sub>)², nas <var>m</var> idades válidas, sem agrupamento</td><td>—</td></tr>
+            <tr><th scope="row">Análise gráfica</th><td>Gráficos da Etapa 4, como elemento adicional de julgamento</td><td>—</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p style="margin-top:12px">Os testes de duas amostras verificam se duas distribuições coincidem, e não a aderência em si (CPA 031, item 44), por isso seu uso deve ser justificado no relatório. O DQM não rejeita nem aceita hipóteses: apenas ordena as tábuas, e quanto menor, melhor a tábua reflete a massa.</p>
+</section>
+
+<section id="limitacoes">
+    <h2>9. Decisão, ranking e limitações</h2>
+    <p><strong>Decisão.</strong> Em cada teste estatístico, a interface indica “Rejeita H<sub>0</sub>” quando <var>p</var> &lt; α e “Não rejeita H<sub>0</sub>” nos demais casos. Nenhum teste é suficiente isoladamente.</p>
+    <p><strong>Ranking.</strong> Em cada grupo, as tábuas são ordenadas pela menor proporção de testes estatísticos que rejeitam H<sub>0</sub> e, depois, pelo menor DQM. O p-valor não entra na classificação.</p>
+    <h3>Pontos de atenção</h3>
+    <ul>
+        <li>A interface é uma ferramenta de apoio. A escolha da tábua, a justificativa de período, testes e critérios e o parecer final são do atuário.</li>
+        <li>Agrupamento com frequência esperada mínima 5, graus de liberdade, resíduos padronizados no teste T e p-valores assintóticos de Kolmogorov-Smirnov são convenções da implementação; o CPA 031 não as fixa.</li>
+        <li>Cada tábua é testada só nas idades em que tem taxa válida; tábuas com faixas diferentes não são estritamente comparáveis no DQM e no ranking.</li>
+        <li>Todas as tábuas do catálogo são tratadas como mortalidade; conferir o fenômeno de cada uma cabe ao usuário.</li>
+        <li>O teste de Montello não está implementado, e a exportação de relatório ainda não está disponível.</li>
+    </ul>
+    <p class="note">A base de exemplo é fictícia. Seus resultados servem apenas para demonstrar o funcionamento da interface.</p>
+</section>
+
+<section id="referencias">
+    <h2>Referências</h2>
+    <ul>
+        <li>BERNSTEIN, P. L. <strong>Desafio aos deuses</strong>: a fascinante história do risco. Rio de Janeiro: Campus, c1997. xiv, 389 p.</li>
+        <li>BRAVO, J. M. Tábuas de mortalidade contemporâneas e prospectivas: Modelos estocásticos, aplicações actuariais e cobertura do risco de longevidade. <strong>Universidade de Évora</strong>, Évora, 2007.</li>
+        <li>Instituto Brasileiro de Geografia e Estatística - IBGE. Tábua completa de mortalidade para o Brasil – 2016. Breve análise da evolução da mortalidade no Brasil.</li>
+        <li>INSTITUTO BRASILEIRO DE ATUÁRIA - IBA. Comitê de Pronunciamentos Atuariais. <strong>CPA nº 31</strong>: Estudos de Aderência de Tábuas Biométricas. Rio de Janeiro, 2022.</li>
+        <li>PRESTON, S. H. <strong>Demography:</strong> measuring and modeling population processes. Malden, MA: Blackwell Publishers, c2001. 291 p.</li>
+        <li>SIEGEL, S.; CASTELLAN JR., N. J. <strong>Estatística não-paramétrica para ciências do comportamento</strong>. 2. ed. São Paulo: Bookman, 2006.</li>
+    </ul>
+</section>
+</article>
+</main>
+
+<footer>Portal Halley · Matemática atuarial</footer>
+</body>
+</html>
