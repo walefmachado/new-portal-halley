@@ -1,0 +1,46 @@
+name: Coletar novidades do setor atuarial
+
+on:
+  schedule:
+    - cron: "17 10 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r scripts/requirements.txt
+
+      - name: Coletar candidatos
+        run: python scripts/coletar_noticias.py
+
+      - name: Abrir Pull Request para revisão
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "Atualiza fila de revisão de notícias"
+          title: "Novos candidatos para revisão — notícias e eventos"
+          body: |
+            A coleta automática identificou possíveis notícias e conteúdos institucionais.
+
+            **Atenção:** os itens em `data/revisao.json` são apenas candidatos. Confira título, resumo, data, relevância e link antes de transferir qualquer item para `data/noticias.json`.
+
+            Nada é publicado automaticamente no Portal Halley.
+          branch: bot/revisao-noticias
+          delete-branch: true
+          add-paths: |
+            data/revisao.json
