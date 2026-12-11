@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Laboratório de Ruína | TEORIA DO RISCO</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Laboratório de Ruína | Portal Halley</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    CONFIGURAÇÕES GERAIS E TIPOGRAFIA
@@ -225,8 +225,32 @@ a.text-muted:hover {
 
 details[aria-labelledby="riskHeading"] > summary > h2 { margin: 0; }
 #riskPanel { margin-top: 12px; }
+
+/* ==========================================================================
+   CABEÇALHO (mesmo padrão da interface de Estudo de Aderência Biométrica)
+   ========================================================================== */
+header.hero-section{background:linear-gradient(125deg,#002b55,#003366);color:#fff;text-align:left;
+  padding:40px max(24px,calc((100% - 1052px)/2));border-bottom:5px solid #ffbc13}
+header.hero-section .eyebrow{color:#ffcf55;font-size:12px;text-transform:uppercase;font-weight:750;letter-spacing:.15em}
+header.hero-section h1{font-size:clamp(29px,4.1vw,51px);letter-spacing:-.045em;line-height:1.12;margin:8px 0 12px}
+header.hero-section p{color:#e1eaf2;margin:6px 0;max-width:670px}
+body{font-family:Roboto,system-ui,sans-serif}
+
+/* ==========================================================================
+   GRÁFICOS INTERATIVOS (passar o mouse mostra os valores)
+   ========================================================================== */
+.chart-wrap{position:relative;touch-action:pan-y}
+.chart-wrap canvas{cursor:crosshair}
+.chart-wrap .xh{position:absolute;top:0;width:0;border-left:1px dashed #7a8b9a;pointer-events:none;display:none}
+.chart-wrap .dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
+  border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,43,85,.35);pointer-events:none;display:none}
+#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #d9e2e9;box-shadow:0 4px 14px rgba(0,43,85,.18);
+  border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.5;z-index:50;display:none;max-width:300px;
+  font-variant-numeric:tabular-nums}
+#tip .g{margin-top:3px}#tip .g b{font-weight:700}#tip .r{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+#tip .more{color:#647585;margin-top:3px}
 </style></head>
-<body><header class="navbar"><div class="brand navbar-brand">TEORIA DO RISCO</div><h1>Laboratório de Ruína</h1><p>Capital excedente, resseguro e probabilidade de ruína em seguros de danos.</p></header>
+<body><header class="hero-section"><div class="eyebrow">Teoria do risco · Seguros de danos</div><h1>Laboratório de Ruína</h1><p>Simule o capital excedente de uma seguradora, compare cenários com franquia e resseguro e estime a probabilidade de ruína por simulação, pela cota de Lundberg e, quando existe, pela fórmula exata.</p></header>
 <main><aside class="lab-card"><h2 class="section-title">Configuração</h2>
 <form id="form">
 <fieldset><legend>Experimento</legend><div class="fields">
@@ -266,7 +290,7 @@ details[aria-labelledby="riskHeading"] > summary > h2 { margin: 0; }
 <div id="status" class="status" role="status"></div>
 </form></aside>
 <div class="outputs">
-<section class="lab-card"><h2 class="section-title">Comparação de cenários</h2><div class="actions"><button id="csvSummary" type="button" disabled>Exportar parâmetros e resultados (CSV)</button><button id="csvSimulations" type="button" disabled>Exportar valores simulados (CSV)</button><button id="clear" disabled>Limpar cenários</button></div>
+<section class="lab-card"><h2 class="section-title">Comparação de cenários</h2><div class="actions"><button id="csvSummary" type="button" disabled>Exportar parâmetros e resultados (CSV)</button><button id="csvSimulations" type="button" disabled>Exportar valores simulados (CSV)</button><button id="clear" disabled>Limpar cenários</button><button id="report" type="button" disabled>Gerar relatório (PDF)</button></div>
 <div class="scroll"><table id="results"></table></div><p class="note">Probabilidades em escala de 0 a 1. IC de Wilson de 95% para a estimativa de Monte Carlo em T. A cota de Lundberg se refere ao horizonte infinito.</p></section>
 <details class="lab-card" open aria-labelledby="riskHeading">
 <summary aria-controls="riskPanel"><h2 class="section-title" id="riskHeading">Franquias e medidas de risco</h2></summary>
@@ -278,7 +302,7 @@ details[aria-labelledby="riskHeading"] > summary > h2 { margin: 0; }
 <section class="lab-card"><h2 class="section-title">Trajetórias de U(t)</h2><label>Mostrar <select id="pathScenario"><option value="all">Todos os cenários</option></select></label><canvas id="paths" role="img" aria-label="Trajetórias simuladas do capital excedente"></canvas><div id="pathLegend" class="legend"></div><p class="note">Os segmentos verticais são pagamentos de sinistros. Com difusão, os segmentos entre os pontos apenas guiam a leitura. Os mínimos entre pontos entram no cálculo de ruína.</p></section>
 <section class="lab-card"><h2 class="section-title">Ruína acumulada até t</h2><canvas id="time" role="img" aria-label="Probabilidade de ruína por tempo de observação"></canvas><div id="timeLegend" class="legend"></div><p class="note">Cada curva usa o capital inicial e o horizonte do cenário correspondente.</p></section>
 <section class="lab-card"><h2 class="section-title">Ruína por capital inicial</h2><canvas id="capital" role="img" aria-label="Estimativa, cota superior e probabilidade exata por capital inicial"></canvas><div id="capitalLegend" class="legend"></div><p class="note">Contínua · Monte Carlo até T. Tracejada · cota de Lundberg. Pontilhada · probabilidade exata em horizonte infinito quando disponível.</p></section>
-<details class="lab-card"><summary>Modelo, métodos e interpretações</summary>
+<details class="lab-card" id="methods"><summary>Modelo, métodos e interpretações</summary>
 <p class="math">U(t) = u + ct − Σ Yᵢ + σB(t), com N(t) ∼ Poisson(λt), B independente e Yᵢ = Iᵢ − Cᵢ.</p>
 <p>Com σ = 0, obtém-se Cramér–Lundberg. Com σ &gt; 0, a difusão perturba o agregado líquido (equivalentemente, adiciona σB ao capital). A difusão pode gerar variações de ambos os sinais. O evento de ruína é a ocorrência de capital estritamente negativo antes ou em T.</p>
 <p>O dano bruto é X. Sem franquia, a indenização I = X. Na franquia dedutível, I = max(X−f, 0). Na integral, I = X se X &gt; f e zero nos demais casos. O prêmio bruto é calculado sobre I pelo princípio escolhido; o resseguro incide depois, e Y = I−C é a perda retida. A frequência de ocorrências λ permanece a mesma, inclusive para sinistros com indenização zero.</p>
@@ -291,6 +315,23 @@ details[aria-labelledby="riskHeading"] > summary > h2 { margin: 0; }
 <p>Pires, D. M., Ferreira, L., Costa, L. H. e Marques, R. A. G. (2020). <em>Teoria do risco atuarial: fundamentos e conceitos</em>. Curitiba, Editora CRV. <a href="https://doi.org/10.24824/978854443755.1">DOI 10.24824/978854443755.1</a>.</p>
 </details>
 </div></main>
+<dialog id="repdlg"><h3 style="margin:0 0 4px;color:#002b55">Relatório em PDF</h3>
+<p class="note" style="margin:0 0 12px">Escolha o que incluir. O relatório abre em uma nova janela, pronto para salvar como PDF.</p>
+<div class="fields" style="margin-bottom:12px"><label for="rtitle">Título<input id="rtitle" placeholder="Laboratório de Ruína — relatório de cenários"></label><label for="rby">Elaborado por (opcional)<input id="rby"></label></div>
+<div class="checks">
+<label class="check"><input type="checkbox" name="par" checked><span><b>Parâmetros dos cenários</b><small>Experimento, severidade, franquia, prêmio e resseguro</small></span></label>
+<label class="check"><input type="checkbox" name="res" checked><span><b>Resumo e comparação de cenários</b><small>Probabilidades de ruína, IC de Wilson, cota de Lundberg, prêmios e saldo</small></span></label>
+<label class="check"><input type="checkbox" name="ris" checked><span><b>Franquias e medidas de risco</b><small>Média, desvio padrão, P(S = 0), VaR e ES</small></span></label>
+<label class="check"><input type="checkbox" name="gtr" checked><span><b>Gráfico: Trajetórias de U(t)</b><small>Conforme o cenário escolhido no gráfico</small></span></label>
+<label class="check"><input type="checkbox" name="gti" checked><span><b>Gráfico: Ruína acumulada até t</b></span></label>
+<label class="check"><input type="checkbox" name="gcp" checked><span><b>Gráfico: Ruína por capital inicial</b></span></label>
+<label class="check"><input type="checkbox" name="not" checked><span><b>Modelo e notas metodológicas</b><small>Fórmulas, métodos de simulação e referência</small></span></label>
+</div>
+<div class="actions" style="margin-top:14px"><button type="button" id="repcancel">Cancelar</button><button type="button" id="repgo" class="primary">Gerar relatório</button></div></dialog>
+<style>#repdlg{border:1px solid #d9e2e9;border-radius:14px;padding:20px;width:min(640px,94vw);box-shadow:0 12px 40px rgba(0,43,85,.25)}#repdlg::backdrop{background:rgba(0,30,60,.45)}
+#repdlg .checks{display:grid;gap:8px}#repdlg .check{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-weight:400}
+#repdlg .check input{width:auto;margin:0;accent-color:#003366}#repdlg .check small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+#repdlg .actions{justify-content:flex-end}#repdlg .actions .primary{background:#003366;color:#fff}#repdlg .actions .primary:hover{background:#002244}</style>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -732,7 +773,7 @@ function showTable() {
       if (i===0) cell.style.color=scenario.color;
     });
   }
-  for (const id of ["csvSummary","csvSimulations","clear"]) $(id).disabled=!scenarios.length;
+  for (const id of ["csvSummary","csvSimulations","clear","report"]) $(id).disabled=!scenarios.length;
 }
 function showRisk() {
   const table=$("riskResults");
@@ -758,7 +799,7 @@ function showRisk() {
     }
   });
 }
-function drawGraph(id,series,{xmax,ymin=0,ymax=1,xlabel,ylabel,zero=false,timeAxis=false}) {
+function drawGraph(id,series,{xmax,ymin=0,ymax=1,xlabel,ylabel,zero=false,timeAxis=false,xname="x",xfmt=null,snap=false}) {
   const canvas=$(id), ctx=canvas.getContext("2d");
   const width=canvas.clientWidth, height=canvas.clientHeight, ratio=window.devicePixelRatio||1;
   if (!width || !height) return;
@@ -768,6 +809,7 @@ function drawGraph(id,series,{xmax,ymin=0,ymax=1,xlabel,ylabel,zero=false,timeAx
   const left=width<425 ? 83 : 101, right=21, top=16, bottom=52;
   const w=width-left-right, h=height-top-bottom;
   const X=x=>left+w*x/xmax, Y=y=>top+h*(1-(y-ymin)/(ymax-ymin));
+  canvas._geo={left,top,w,h,width,height,xmax,ymin,ymax,series,X,Y,snap,xname,xfmt};
   const tick=v=>{
     const s=fmt(v);
     return s.length>11 ? v.toExponential(5).replace(".",",") : s;
@@ -810,6 +852,7 @@ function drawGraph(id,series,{xmax,ymin=0,ymax=1,xlabel,ylabel,zero=false,timeAx
   }
   ctx.restore();
   if (!series.length) {
+    canvas._geo=null;
     ctx.fillStyle="#506773";
     ctx.fillText("Aguardando simulação",left+w/2,top+h/2);
   }
@@ -827,28 +870,31 @@ function legend(id,items) {
 function drawAll() {
   const selection=$("pathScenario").value;
   const visible=scenarios.filter(s=>selection==="all" || String(s.id)===selection);
-  const pathSeries=visible.flatMap(s=>s.paths.map(points=>({points,color:s.color,alpha:.75})));
+  const pathSeries=visible.flatMap(s=>s.paths.map((points,k)=>({points,color:s.color,alpha:.75,
+    group:s.p.title,name:`trajetória ${k+1}`})));
   let ymin=0,ymax=0;
   for (const line of pathSeries) for (const [,y] of line.points) {ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);}
   const extent=Math.max(Math.abs(ymax),Math.abs(ymin));
   const padding=extent>0 ? extent*.07 : 1;
   drawGraph("paths",pathSeries,{xmax:Math.max(0,...visible.map(s=>s.p.T))||1,
-    ymin:ymin-padding,ymax:ymax+padding,xlabel:"Tempo t (anos)",timeAxis:true,ylabel:"Capital U(t)",zero:true});
+    ymin:ymin-padding,ymax:ymax+padding,xlabel:"Tempo t (anos)",timeAxis:true,ylabel:"Capital U(t)",zero:true,
+    xname:"Tempo t",xfmt:v=>timeFmt.format(v)+" anos"});
   const keys=scenarios.map(s=>({label:s.p.title,color:s.color}));
   legend("pathLegend",visible.map(s=>({label:s.p.title,color:s.color})));
-  drawGraph("time",scenarios.map(s=>({color:s.color,points:s.time})),
-    {xmax:Math.max(0,...scenarios.map(s=>s.p.T))||1,xlabel:"Tempo t (anos)",timeAxis:true,ylabel:"Probabilidade de ruína"});
+  drawGraph("time",scenarios.map(s=>({color:s.color,points:s.time,group:s.p.title,name:"ψ(u,t)"})),
+    {xmax:Math.max(0,...scenarios.map(s=>s.p.T))||1,xlabel:"Tempo t (anos)",timeAxis:true,ylabel:"Probabilidade de ruína",
+    xname:"Tempo t",xfmt:v=>timeFmt.format(v)+" anos",snap:true});
   legend("timeLegend",keys);
   const capital=scenarios.flatMap(s=>{
     const x=Array.from({length:161},(_,i)=>s.p.umax*i/160);
     if (s.p.u<=s.p.umax) x.push(s.p.u);
     x.sort((a,b)=>a-b);
-    const line=(fn,dash)=>({color:s.color,points:x.map(u=>[u,fn(u)]),dash});
-    return [line(u=>countAbove(s.maxima,u)/s.p.n),line(s.th.bound,[7,4]),
-      ...(s.th.exact ? [line(s.th.exact,[2,4])] : [])];
+    const line=(fn,dash,name)=>({color:s.color,points:x.map(u=>[u,fn(u)]),dash,group:s.p.title,name});
+    return [line(u=>countAbove(s.maxima,u)/s.p.n,undefined,"Monte Carlo até T"),line(s.th.bound,[7,4],"Cota de Lundberg"),
+      ...(s.th.exact ? [line(s.th.exact,[2,4],"Exata (T = ∞)")] : [])];
   });
   drawGraph("capital",capital,{xmax:Math.max(0,...scenarios.map(s=>s.p.umax))||1,
-    xlabel:"Capital inicial u",ylabel:"Probabilidade de ruína"});
+    xlabel:"Capital inicial u",ylabel:"Probabilidade de ruína",xname:"Capital inicial u",xfmt:v=>fmt(v)});
   legend("capitalLegend",keys);
 }
 function status(message,error=false) {
@@ -898,7 +944,103 @@ $("clear").addEventListener("click",()=>{
   drawAll();
 });
 $("pathScenario").addEventListener("change",drawAll);
-new ResizeObserver(drawAll).observe($("paths").parentElement);
+// ---- Hover nos gráficos: linha-guia, marcadores e caixa com os valores ----
+const timeFmt=new Intl.NumberFormat("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:false});
+const tipBox=document.body.appendChild(Object.assign(document.createElement("div"),{id:"tip"}));
+function valueAt(points,x) {
+  const n=points.length;
+  if (!n || x<points[0][0] || x>points[n-1][0]) return null;
+  let lo=0,hi=n-1;
+  while (lo<hi) {                       // último índice com tempo <= x (em saltos, vale o valor após o salto)
+    const mid=(lo+hi+1)>>>1;
+    if (points[mid][0]<=x) lo=mid; else hi=mid-1;
+  }
+  if (lo===n-1) return points[lo][1];
+  const [x0,y0]=points[lo], [x1,y1]=points[lo+1];
+  return x1===x0 ? y1 : y0+(y1-y0)*(x-x0)/(x1-x0);
+}
+function nearestX(series,x) {
+  let best=null;
+  for (const {points} of series) {
+    let lo=0,hi=points.length-1;
+    while (lo<hi) { const mid=(lo+hi)>>>1; if (points[mid][0]<x) lo=mid+1; else hi=mid; }
+    for (const i of [lo-1,lo]) if (i>=0 && points[i] && (best===null || Math.abs(points[i][0]-x)<Math.abs(best-x))) best=points[i][0];
+  }
+  return best ?? x;
+}
+function setupHover(id) {
+  const canvas=$(id), wrap=document.createElement("div");
+  wrap.className="chart-wrap";
+  canvas.before(wrap);
+  wrap.append(canvas);
+  const line=wrap.appendChild(Object.assign(document.createElement("div"),{className:"xh"}));
+  const dots=[];
+  const hide=()=>{line.style.display="none";dots.forEach(d=>d.style.display="none");tipBox.style.display="none";};
+  canvas.addEventListener("pointerleave",hide);
+  canvas.addEventListener("pointermove",event=>{
+    const g=canvas._geo;
+    if (!g) return hide();
+    const rect=canvas.getBoundingClientRect();
+    const px=(event.clientX-rect.left)*(g.width/rect.width), py=(event.clientY-rect.top)*(g.height/rect.height);
+    if (px<g.left || px>g.left+g.w || py<g.top || py>g.top+g.h) return hide();
+    let x=g.xmax*(px-g.left)/g.w;
+    if (g.snap) x=nearestX(g.series,x);
+    const cursorY=g.ymin+(g.ymax-g.ymin)*(1-(py-g.top)/g.h);
+    // agrupa por cenário
+    const groups=new Map();
+    for (const s of g.series) {
+      const v=valueAt(s.points,x);
+      if (v===null) continue;
+      if (!groups.has(s.group)) groups.set(s.group,{color:s.color,rows:[]});
+      groups.get(s.group).rows.push({name:s.name,v,color:s.color,dash:s.dash});
+    }
+    if (!groups.size) return hide();
+    // com muitos cenários, mostra os mais próximos do cursor
+    const MAXG=6;
+    let list=[...groups.entries()];
+    const hidden=Math.max(0,list.length-MAXG);
+    if (hidden) {
+      const dist=([,gr])=>Math.min(...gr.rows.map(r=>Math.abs(r.v-cursorY)));
+      list=list.sort((a,b)=>dist(a)-dist(b)).slice(0,MAXG);
+    }
+    const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+    let html=`<b>${esc(g.xname)} = ${esc(g.xfmt ? g.xfmt(x) : fmt(x))}</b>`;
+    const marks=[];
+    for (const [title,gr] of list) {
+      html+=`<div class="g"><span style="color:${gr.color}">■</span> <b>${esc(title)}</b>`;
+      if (gr.rows.length>4) {                         // muitas trajetórias: resume por mín. e máx.
+        const vs=gr.rows.map(r=>r.v);
+        html+=`<div class="r"><span>mín. – máx. (${vs.length} traj.)</span><span>${fmt(Math.min(...vs))} – ${fmt(Math.max(...vs))}</span></div>`;
+      } else for (const r of gr.rows) {
+        html+=`<div class="r"><span>${esc(r.name)}</span><span>${fmt(r.v)}</span></div>`;
+        marks.push(r);
+      }
+      html+="</div>";
+    }
+    if (hidden) html+=`<div class="more">… e mais ${hidden} cenário${hidden>1 ? "s" : ""} (aproxime o cursor da curva)</div>`;
+    tipBox.innerHTML=html;
+    tipBox.style.display="block";
+    const tw=tipBox.offsetWidth, th=tipBox.offsetHeight;
+    tipBox.style.left=Math.max(4,Math.min(event.clientX+14,innerWidth-tw-8))+"px";
+    tipBox.style.top=Math.max(4,Math.min(event.clientY+14,innerHeight-th-8))+"px";
+    // linha-guia e marcadores (em px de CSS, relativos ao contêiner)
+    const sx=rect.width/g.width, sy=rect.height/g.height;
+    line.style.display="block";
+    line.style.left=(g.X(x)*sx)+"px";
+    line.style.top=(g.top*sy)+"px";
+    line.style.height=(g.h*sy)+"px";
+    marks.forEach((m,i)=>{
+      const d=dots[i] ?? (dots[i]=wrap.appendChild(Object.assign(document.createElement("div"),{className:"dot"})));
+      d.style.display="block";
+      d.style.background=m.color;
+      d.style.left=(g.X(x)*sx)+"px";
+      d.style.top=(Math.min(g.top+g.h,Math.max(g.top,g.Y(m.v)))*sy)+"px";
+    });
+    for (let i=marks.length;i<dots.length;i++) dots[i].style.display="none";
+  });
+}
+["paths","time","capital"].forEach(setupHover);
+new ResizeObserver(drawAll).observe($("paths").closest("section"));
 // Parâmetros de cada cenário em colunas próprias, ao lado dos dois conjuntos de resultados.
 const parameterColumns=[
   ["lambda","Frequência λ"],["sigma","Difusão σ"],["n","Número de simulações"],
@@ -975,6 +1117,103 @@ function downloadCsv(filename,rows) {
 }
 $("csvSummary").addEventListener("click",()=>downloadCsv("parametros_e_resultados.csv",summaryRows(scenarios)));
 $("csvSimulations").addEventListener("click",()=>downloadCsv("valores_simulados.csv",simulationRows(scenarios)));
+// ---- Relatório (janela de impressão / PDF) ----
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const optText=(name,v)=>[...field(name).options].find(o=>o.value===v)?.text ?? v;
+const pnum=v=>typeof v==="number" ? v.toLocaleString("pt-BR",{maximumFractionDigits:6,useGrouping:false}) : String(v);
+function paramItems(p) {
+  const names={exp:["Taxa"],gamma:["Forma","Taxa"],ln:["Média do log","Desvio do log"],pareto:["Mínimo","Forma"]}[p.dist] ?? [];
+  const thetaName={mean:"Carregamento θ",var:"Coeficiente de variância θ",sd:"Coeficiente de desvio padrão θ",exp:"Aversão ao risco θ",manual:"Prêmio bruto anual"}[p.principle] ?? "Parâmetro θ";
+  const item=(label,key,text)=>{
+    const v=exportedParameter(p,key);
+    return v==="" ? null : [label,text ?? pnum(v)];
+  };
+  return [
+    item("Capital inicial u","u"),item("Horizonte T (anos)","T"),item("Frequência λ","lambda"),item("Difusão σ","sigma"),
+    item("Simulações","n"),item("Trajetórias no gráfico","paths"),item("Semente","seed"),item("Nível de VaR e ES (%)","level"),
+    item("Capital máximo no gráfico","umax"),
+    ["Severidade bruta X",optText("dist",p.dist)],
+    names[0] ? item(names[0],"a") : null, names[1] ? item(names[1],"b") : null,
+    p.dist==="disc" ? item("Valores","xs") : null, p.dist==="disc" ? item("Probabilidades","ps") : null,
+    ["Franquia",optText("deductible",p.deductible)], item("Valor da franquia f","f"),
+    ["Princípio de prêmio",optText("principle",p.principle)], p.principle!=="pure" ? item(thetaName,"theta") : null,
+    ["Resseguro",optText("treaty",p.treaty)],
+    item(p.treaty==="quota" ? "Fração cedida d" : "Prioridade d","d"),
+    item("Limite da camada L","L"), item("Carregamento do resseguro η","eta")
+  ].filter(Boolean);
+}
+function chartImage(id) {
+  const c=$(id), t=document.createElement("canvas");
+  t.width=c.width; t.height=c.height;
+  const x=t.getContext("2d");
+  x.fillStyle="#fff"; x.fillRect(0,0,t.width,t.height); x.drawImage(c,0,0);
+  return t.toDataURL("image/png");
+}
+function figure(id,legendId,caption) {
+  return `<figure><img src="${chartImage(id)}" alt="${esc(caption)}"><div class="legend">${$(legendId).innerHTML}</div><figcaption>${caption}</figcaption></figure>`;
+}
+function openRep() {
+  if (!scenarios.length) return;
+  $("repdlg").showModal();
+}
+function buildRep() {
+  const O={};
+  document.querySelectorAll("#repdlg input[type=checkbox]").forEach(i=>O[i.name]=i.checked);
+  const title=esc($("rtitle").value.trim()||"Laboratório de Ruína — relatório de cenários"), by=esc($("rby").value.trim());
+  const today=new Date().toLocaleDateString("pt-BR");
+  let b=`<header><div class="k">Portal Halley · Teoria do risco</div><h1>${title}</h1><p class="meta">Emitido em ${today}${by ? " · Elaborado por "+by : ""} · ${scenarios.length} cenário${scenarios.length>1 ? "s" : ""}</p></header>`;
+  if (O.par) {
+    b+="<h2>Parâmetros dos cenários</h2>";
+    for (const s of scenarios) {
+      b+=`<div class="sc"><h3 style="color:${s.color}">${esc(s.p.title)}</h3><div class="pg">`+
+        paramItems(s.p).map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join("")+"</div></div>";
+    }
+  }
+  if (O.res) {
+    const byProb=[...scenarios].sort((x,y)=>x.prob-y.prob), lo=byProb[0], hi=byProb.at(-1);
+    b+=`<h2>Resumo e comparação de cenários</h2><div class="mt"><div><small>Cenários comparados</small><b>${scenarios.length}</b></div>`+
+      `<div><small>Menor ψ(u,T)</small><b>${fmt(lo.prob)}</b><small>${esc(lo.p.title)}</small></div>`+
+      `<div><small>Maior ψ(u,T)</small><b>${fmt(hi.prob)}</b><small>${esc(hi.p.title)}</small></div></div>`;
+    const cell=(v,i)=>typeof v==="string" ? esc(v) : fmt(v);
+    const table=(cols,extra)=>`<table><thead><tr>${cols.map(([l])=>`<th>${l}</th>`).join("")}</tr></thead><tbody>`+
+      scenarios.map(s=>{const r=row(s);return "<tr>"+cols.map(([,i],k)=>`<td${k===0 ? ` style="color:${s.color}"` : ""}>${cell(r[i])}</td>`).join("")+"</tr>"}).join("")+"</tbody></table>";
+    b+="<h3>Probabilidade de ruína</h3>"+table([["Cenário",0],["ψ(u,T)",1],["IC 95% inf.",4],["IC 95% sup.",5],["Ruínas / simulações",8],
+      ["Cota de Lundberg",2],["ψ(u,∞) exata",3],["Capital u",6],["Horizonte T",7]]);
+    b+="<h3>Prêmios, retenção e saldo</h3>"+table([["Cenário",0],["Prêmio bruto",9],["Prêmio cedido",10],["Prêmio líquido c",11],
+      ["Sinistro retido médio/ano",12],["Saldo médio/ano",13],["R usado",14],["Observação",15]]);
+    b+='<p class="nt">Probabilidades em escala de 0 a 1. IC de Wilson de 95% para a estimativa de Monte Carlo em T. A cota de Lundberg se refere ao horizonte infinito.</p>';
+  }
+  if (O.ris) b+=`<h2>Franquias e medidas de risco</h2>${$("riskResults").outerHTML}<p class="nt">${$("riskPanel").querySelector(".note").innerHTML}</p>`;
+  const sel=$("pathScenario");
+  if (O.gtr) b+=`<h2>Trajetórias de U(t)</h2>`+figure("paths","pathLegend",
+    `Exibição: ${esc(sel.selectedOptions[0].text)}. Os segmentos verticais são pagamentos de sinistros. Com difusão, os segmentos entre os pontos apenas guiam a leitura.`);
+  if (O.gti) b+=`<h2>Ruína acumulada até t</h2>`+figure("time","timeLegend","Cada curva usa o capital inicial e o horizonte do cenário correspondente.");
+  if (O.gcp) b+=`<h2>Ruína por capital inicial</h2>`+figure("capital","capitalLegend",
+    "Contínua: Monte Carlo até T. Tracejada: cota de Lundberg. Pontilhada: probabilidade exata em horizonte infinito, quando disponível.");
+  if (O.not) b+=`<h2>Modelo e notas metodológicas</h2><div class="methods">${[...$("methods").children].filter(e=>e.tagName!=="SUMMARY").map(e=>e.outerHTML).join("")}</div>`+
+    '<p class="nt">Os resultados são estimativas de Monte Carlo: com os mesmos parâmetros e a mesma semente, a simulação é reproduzível.</p>';
+  const css=`@page{size:A4;margin:16mm 14mm}*{box-sizing:border-box}body{margin:0;font:12px/1.5 Roboto,Arial,sans-serif;color:#1f2f3d;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:182mm;margin:0 auto;padding:18px}
+.bar{position:sticky;top:0;background:#003366;color:#fff;padding:9px 18px;display:flex;gap:12px;align-items:center;font-size:13px}.bar button{margin-left:auto;font:inherit;font-weight:700;border:0;border-radius:6px;padding:6px 14px;background:#ffbc13;color:#002244;cursor:pointer}
+header{border-bottom:3px solid #ffbc13;padding-bottom:10px;margin-bottom:14px}header .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#647585;font-weight:700}h1{font-size:22px;margin:4px 0;color:#002b55}.meta{margin:0;color:#647585}
+h2{font-size:15px;color:#002b55;border-bottom:1.5px solid #003366;padding-bottom:3px;margin:20px 0 8px;break-after:avoid}h3{font-size:12.5px;margin:12px 0 4px;color:#002b55;break-after:avoid}p{margin:6px 0}.nt{font-size:11px;color:#455a6c}
+table{width:100%;border-collapse:collapse;font-size:10px;margin:6px 0;font-variant-numeric:tabular-nums}th,td{padding:4px 6px;text-align:left;border-bottom:1px solid #dfe6ec;vertical-align:top}thead{display:table-header-group}thead th{background:#eaf0f5;color:#002b55}tr{break-inside:avoid}td:first-child{font-weight:700}
+.sc{border:1px solid #dfe6ec;border-radius:6px;padding:4px 10px 8px;margin:8px 0;break-inside:avoid}.sc h3{margin:4px 0 6px}.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}.pg small{display:block;color:#647585;font-size:9.5px}.pg b{font-size:11px}
+.mt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.mt div{border:1px solid #dfe6ec;border-radius:6px;padding:7px 9px}.mt small{display:block;color:#647585;font-size:10px}.mt b{font-size:15px;color:#002b55}
+figure{margin:8px 0;break-inside:avoid}figure img{width:100%;height:auto;display:block;border:1px solid #e3e9ef;border-radius:6px}figcaption{font-size:10.5px;color:#647585;margin-top:3px}
+.legend{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:10.5px;color:#455a6c;margin-top:4px}.key{display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:5px}.key.dash{border-top-style:dashed}.key.dot{border-top-style:dotted}
+.methods p{font-size:11px;margin:5px 0}.math{font-family:Georgia,serif;font-size:13px!important}@media print{.bar{display:none}main{padding:0}}`;
+  return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatorio_ruina_${new Date().toISOString().slice(0,10)}</title><style>${css}</style></head><body><div class="bar"><span>Para gerar o PDF, escolha “Salvar como PDF” como destino de impressão.</span><button onclick="print()">Imprimir / salvar como PDF</button></div><main>${b}</main></body></html>`;
+}
+function genRep() {
+  const w=window.open("","_blank");
+  if (!w) { alert("O navegador bloqueou a nova janela. Permita pop-ups para este site e tente novamente."); return; }
+  w.document.open(); w.document.write(buildRep()); w.document.close();
+  $("repdlg").close();
+  setTimeout(()=>{try{w.focus();w.print();}catch(e){}},900);
+}
+$("report").addEventListener("click",openRep);
+$("repgo").addEventListener("click",genRep);
+$("repcancel").addEventListener("click",()=>$("repdlg").close());
 updateFields();
 showTable();
 showRisk();
