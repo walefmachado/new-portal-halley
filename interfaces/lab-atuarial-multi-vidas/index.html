@@ -203,11 +203,48 @@ footer {
     .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .fields > .wide { grid-column: 1 / -1; }
 }
+
+/* --- analogia com circuitos --- */
+.circuit-scroll { overflow-x: auto; }
+.swipe-hint { display: none; font-size: 12px; color: var(--muted); margin: 0; }
+.circuit { width: 100%; height: auto; display: block; margin: 6px 0; }
+.circuit text { font: 13px system-ui; fill: #34495a; }
+.circuit .sw { cursor: pointer; outline: none; }
+.circuit .hit { fill: transparent; stroke: transparent; stroke-width: 3; }
+.circuit .sw:hover .hit { fill: rgba(0, 51, 102, .05); }
+.circuit .sw:focus-visible .hit { stroke: var(--gold); }
+.circuit-controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 8px 0 4px; }
+.circuit-controls .seed { flex: 0 0 120px; min-width: 100px; }
+.circuit-controls .trange { flex: 1 1 100%; }
+.circuit-controls .range-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.circuit-controls input[type=range] { padding: 0; accent-color: var(--blue); }
+.circuit-controls output { font-weight: 700; color: var(--blue-dark); min-width: 78px; text-align: right; }
+.circuit .sw:hover .hit { fill: rgba(0, 51, 102, .07); }
+#timelineSvg { touch-action: pan-y; cursor: ew-resize; }
+#timelineSvg text { font: 12px system-ui; fill: #526779; }
+#timelineSvg:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+#circuitLive { font-weight: 650; color: var(--blue-dark); margin-top: 6px; }
+.fail-banner { background: #fff7e5; border: 1px solid #f0d58e; border-left: 5px solid #d99a00; border-radius: 8px; padding: 10px 12px; color: #4a3a0c; margin: 6px 0; }
+.fail-banner.ok { background: #eef6f0; border-color: #bcd9c3; border-left-color: #2f8a4d; color: #1f4a2e; }
+#circuitPanel .table { max-height: none; }
+.chron th:nth-child(n+2), .chron td:nth-child(n+2) { text-align: left; }
+.truth th, .truth td { text-align: center; }
+.truth th:last-child, .truth td:last-child { text-align: right; }
+.truth tr.total th { text-align: left; }
+.chron tr.future td { color: #6b7b89; }
+.chron tr.fail-row td { background: #fff3cf; color: #4a3a0c; }
+.chron td:first-child { white-space: nowrap; }
+.truth tr.on td { background: #fffbea; }
+.truth tr.now td { font-weight: 700; box-shadow: inset 0 2px 0 var(--gold), inset 0 -2px 0 var(--gold); }
+#truthDetails { margin: 10px 0; }
+
 @media (max-width: 540px) {
     main { padding: 12px; }
     .fields, .metrics { grid-template-columns: 1fr; }
     .block { padding: 12px; }
     .chart text { font-size: 17px; }
+    .circuit-scroll > svg { min-width: 560px; }
+    .swipe-hint { display: block; }
 }
 @media print {
     button { display: none; }
@@ -283,6 +320,7 @@ footer {
 <div class="examples" aria-label="Experimentos de aula"><button type="button" data-case="e911">Exemplo 9.11</button><button type="button" data-case="e910">Exemplo 9.10 (2 tábuas)</button><button type="button" data-case="e912">Exemplo 9.12 (dotal puro)</button><button type="button" data-case="last">Renda do último sobrevivente</button><button type="button" data-case="rev">Renda reversível</button><button type="button" data-case="three">Três vidas</button></div>
 <div class="message" id="error" role="alert" hidden></div>
 <div id="outputs" class="study">
+<div class="message" id="truncNote" role="note" hidden></div>
 <div class="metrics" id="metrics" aria-live="polite"></div>
 <section class="panel card-atuaria block">
 <div class="split"><h2 class="section-title" id="chartTitle"></h2><nav class="toolbar" aria-label="Gráficos"><button data-view="reserve" aria-pressed="true">Reserva</button><button data-view="survival" aria-pressed="false">Sobrevivência</button><button data-view="benefit" aria-pressed="false">Benefícios</button></nav></div>
@@ -297,6 +335,27 @@ footer {
 </section>
 <section class="panel card-atuaria block"><div class="split"><h2 class="section-title">Comparar status</h2></div><div id="comparison"></div><small>O mesmo contrato é recalculado sob cada status e para cada vida isolada. Como o valor esperado é linear na probabilidade de sobrevivência, a soma dos status "ao menos k vivas", de k = 1 a n, é igual à soma dos valores de cada vida (relação do tipo A<sub>xy</sub> + A<sub>x̄ȳ</sub> = A<sub>x</sub> + A<sub>y</sub>). Os valores por vida exigem que cada tábua cubra o horizonte do contrato.</small></section>
 </div>
+<section class="panel card-atuaria block" id="circuitPanel" aria-labelledby="circuitTitle">
+<div class="split"><h2 class="section-title" id="circuitTitle">Analogia com circuitos elétricos</h2></div>
+<p class="muted">Cada vida é uma chave: fechada enquanto a pessoa vive e aberta depois da morte. A lâmpada representa o status e fica acesa enquanto ele está vivo. O instante em que ela apaga é a falha do status, T<sub>u</sub>. O circuito muda com o status e o número de vidas escolhidos nas hipóteses do contrato.</p>
+<p class="message" id="circuitMsg" hidden></p>
+<div id="circuitBody">
+<p id="circuitHint" class="muted"></p>
+<div id="failBanner" class="fail-banner" role="status"></div>
+<p class="swipe-hint">Deslize o desenho para os lados para ver o circuito inteiro.</p>
+<div class="circuit-scroll"><svg class="circuit" id="circuitSvg" role="group" aria-label="Circuito equivalente do status"></svg></div>
+<div id="timelineWrap" class="circuit-scroll"><svg class="chart" id="timelineSvg" role="slider" aria-label="Linha do tempo com o tempo de vida de cada pessoa e a falha do status"></svg></div>
+<div class="circuit-controls">
+<label class="trange">Tempo t desde a contratação<span class="range-row"><input type="range" id="circuitT" min="0" max="100" step="0.25" value="0"><output id="circuitTOut" for="circuitT"></output></span></label>
+<div class="toolbar" id="timeTools"><button type="button" class="btn-primary" id="circuitPlay">▶ Reproduzir</button><button type="button" id="circuitJump">⏭ Ir à falha</button><button type="button" id="circuitDraw">↻ Sortear de novo</button><label class="seed">Semente<input id="circuitSeed" type="number" min="0" max="4294967295" step="1" value="43"></label></div>
+</div>
+<p id="circuitLive" role="status" aria-live="polite"></p>
+<div id="circuitChron"></div>
+<div id="circuitTable"></div>
+<details id="truthDetails"><summary>Tabela-verdade do circuito</summary><div id="truthTable"></div></details>
+<p id="circuitExplain"></p>
+</div>
+</section>
 <section class="panel card-atuaria block" aria-labelledby="simulationTitle">
 <h2 class="section-title" id="simulationTitle">Simulação do status</h2>
 <p class="muted">A simulação sorteia o tempo futuro de vida de cada vida de forma independente, com a distribuição uniforme dos óbitos (DUO) dentro do ano, e verifica o valor presente dos benefícios do contrato em cada amostra. Todas as tábuas selecionadas precisam encerrar em qₓ = 1.</p>
@@ -346,10 +405,12 @@ function prepareLife(table, age, name){
   if(prior >= 0 && first+prior < age) throw Error('Vida '+name+': a tábua já atingiu qₓ = 1 antes da idade inicial.');
   let q = raw.slice(age-first);
   const closure = q.indexOf(1);
-  const closed = closure >= 0;
-  if(closed) q = q.slice(0, closure+1);
+  if(closure >= 0) q = q.slice(0, closure+1);
   const surv = [1];
   for(let j=0;j<q.length;j++) surv.push(surv[j]*(1-q[j]));
+  // Tábua que não chega a qx = 1, mas cuja sobrevivência ao fim dos dados já é desprezível (< 1e-9),
+  // é tratada como encerrada: o erro é menor que a precisão exibida.
+  const closed = closure >= 0 || surv[q.length] < 1e-9;
   return {q, surv, len:q.length, closed, age, name};
 }
 
@@ -440,12 +501,18 @@ function calculate(s){
   const S = t => { const r = Sraw(t); if(r===null) throw Error(unknownMessage()); return r; };
   const R = t => { const r = Rraw(t); if(r===null) throw Error(unknownMessage()); return r; };
 
-  let end;
+  // Produto vitalício com tábua aberta: o status não se extingue nos dados. O horizonte passa a ser
+  // o último ano com probabilidades conhecidas, e a massa que sobra depois dele é desprezada (aviso na tela).
+  let end, cut = false;
   if(isWhole(s.product)){
-    end = firstZero(rev ? py : Sraw, limit);
-    if(end<0) throw Error(rev ? 'A vida y precisa de uma tábua que encerre em qₓ = 1 para a renda vitalícia.' : 'O status não se extingue dentro dos dados das tábuas: nem todas encerram em qₓ = 1. Escolha um produto de prazo finito ou outras tábuas.');
+    if(s.forcedEnd!=null) end = s.forcedEnd;
+    else {
+      end = firstZero(rev ? py : Sraw, limit);
+      const covered = reach(rev ? Rraw : Sraw);
+      if(end<0 || end>covered){ end = covered; cut = true; }
+    }
   } else end = s.wait + s.term;
-  if(s.wait>=end) throw Error('O diferimento deve terminar antes do fim da cobertura disponível.');
+  if(s.wait>=end) throw Error(cut ? 'O diferimento ('+s.wait+' anos) vai além dos dados das tábuas, que cobrem '+end+' anos. Reduza o diferimento ou escolha tábuas que encerrem em qₓ = 1.' : 'O diferimento deve terminar antes do fim da cobertura disponível.');
   const premiumEnd = s.premiumYears ?? end;
   if(premiumEnd>end) throw Error('O prazo de pagamento dos prêmios deve terminar até o fim do contrato.');
 
@@ -538,7 +605,12 @@ function calculate(s){
       b:benefitBuckets[t], a:premiumBuckets[t], reserve
     });
   }
-  return {end, expect, factor, premium, sd, rows:rows.reverse(), benefits, premiums, delta, lives, k, S:Sraw};
+  let residual = 0;
+  if(isWhole(s.product)){
+    const tail = rev ? Rraw(end) : Sraw(end);
+    if(tail!=null && tail>1e-12) residual = tail;
+  }
+  return {end, expect, factor, premium, sd, rows:rows.reverse(), benefits, premiums, delta, lives, k, S:Sraw, truncated:residual>0, residual};
 }
 // ==== MOTOR END ====
 
@@ -552,6 +624,7 @@ const num = x => x == null ? '—' : decimalFormat.format(x);
 const money = x => x == null ? '—' : moneyFormat.format(x);
 const label = key => key.replaceAll('_',' ');
 const clean = x => Math.abs(x)<1e-7 ? 0 : x;
+const fmtTail = x => x>=1e-5 ? num(x) : x.toExponential(1).replace('.',',').replace(/e-(\d+)/, ' × 10<sup>−$1</sup>');
 const COLORS = ['#003366','#a64000','#007759','#7840a0','#8a6d00'];
 
 // ---------- Gráficos interativos (cursor com valores) ----------
@@ -734,6 +807,7 @@ function render(){
   scenario = getScenario();
   if(!sample) $('sampleStatus').textContent = '';
   renderMortality(scenario);
+  renderCircuit();
   try{
     if(!$('form').checkValidity()) throw Error('Confira os campos numéricos. Informe idades e prazos inteiros, juros de −25% a 100% e um valor positivo.');
     result = calculate(scenario);
@@ -753,6 +827,12 @@ function render(){
     [labelPremium, money(r.premium), 'Pagamento antecipado por período'],
     ['Desvio padrão do VP', money(r.sd), 'Dispersão dos benefícios descontados']
   ].map(([title,value,note])=>'<div class="metric"><small>'+title+'</small><strong>'+value+'</strong><small>'+note+'</small></div>').join('');
+  const note = $('truncNote');
+  if(r.truncated){
+    const open = r.lives.map((L,i)=>L.closed ? null : LETTERS[i]+' ('+label(s.lives[i].table)+')').filter(Boolean).join(', ');
+    note.innerHTML = '<strong>Cálculo restrito aos anos com dados.</strong> Com a tábua aberta de '+open+', ainda há probabilidade '+fmtTail(r.residual)+(rev?' de a renda continuar sendo paga':' de o status continuar vivo')+' ao fim dos dados (t = '+r.end+' anos). O valor abaixo considera só os '+r.end+' primeiros anos, como um contrato de '+r.end+' anos, e despreza o que ocorreria depois. Para o vitalício completo, escolha tábuas que encerrem em qₓ = 1.';
+    note.hidden = false;
+  } else note.hidden = true;
   $('summary').innerHTML = 'Status '+statusSymbol(s.lives.length, r.k)+' · Fator dos prêmios = '+num(r.factor)+' · δ = '+num(100*r.delta)+'% a.a. · Horizonte de '+r.end+' anos desde a contratação.';
   $('explanation').innerHTML = productWording(s);
   $('statusExplanation').innerHTML = statusWording(s.lives.length, r.k, rev);
@@ -829,7 +909,8 @@ function renderComparison(){
   const node = $('comparison');
   node.replaceChildren();
   const s = scenario, n = s.lives.length, rev = isRev(s.product);
-  const attempt = scn => { try{ return {r:calculate(scn)}; }catch(error){ return {error:error.message}; } };
+  const forced = result && result.truncated ? result.end : null;
+  const attempt = scn => { try{ return {r:calculate(forced===null ? scn : {...scn, forcedEnd:forced})}; }catch(error){ return {error:error.message}; } };
   const rows = [];
   if(rev){
     const base = s.product==='rtemp' ? 'rent' : 'life';
@@ -1250,6 +1331,404 @@ $('exportSample').addEventListener('click',()=>{
   const records = sample.times.map((T,i)=>[i+1,sample.seed,...T.map(dec),dec(sample.tus[i]),dec(sample.vps[i])].join(';'));
   download('amostra_multiplas_vidas.csv','﻿'+[header,...records].join('\r\n'),'text/csv;charset=utf-8');
 });
+
+// ---------- Analogia com circuitos elétricos ----------
+const circuitState = {sig:'', t:0, times:null, rng:null, timer:null};
+let circuitCtx = null;
+const TL_LEFT = 140, TL_RIGHT = 722;
+const fmtT = x => x.toLocaleString('pt-BR', {maximumFractionDigits:2});
+function combinations(n, k){
+  const out = [];
+  (function rec(start, cur){
+    if(cur.length===k){ out.push(cur.slice()); return; }
+    for(let i=start;i<n;i++){ cur.push(i); rec(i+1, cur); cur.pop(); }
+  })(0, []);
+  return out;
+}
+// Ramos em paralelo; cada ramo é uma série de chaves (caminhos mínimos do status).
+function circuitBranches(n, k){
+  if(k===n) return [Array.from({length:n},(_,i)=>i)];
+  if(k===1) return Array.from({length:n},(_,i)=>[i]);
+  return combinations(n, k);
+}
+// Tempo de vida sorteado pela tábua. Em tábua aberta, a morte pode cair depois dos dados (censura): Infinity.
+function circuitLifetime(L, uniform){
+  if(L.closed) return drawLifetime(L, uniform);
+  const u = uniform();
+  if(u >= 1-L.surv[L.len]){ uniform(); return Infinity; }
+  let lo = 0, hi = L.len-1;
+  while(lo<hi){
+    const mid = Math.floor((lo+hi)/2);
+    if(u<1-L.surv[mid+1]) hi = mid;
+    else lo = mid+1;
+  }
+  return lo+uniform();
+}
+function ensureCircuitTimes(ctx){
+  const st = circuitState;
+  if(!st.times){
+    if(!st.rng) st.rng = seededUniform(Number($('circuitSeed').value)>>>0);
+    st.times = ctx.L.map(L=>circuitLifetime(L, st.rng));
+  }
+}
+// Ordem das mortes e instante da falha do status: a (n−k+1)-ésima morte.
+function failureInfo(ctx, times){
+  const order = times.map((T,i)=>({i,T})).sort((a,b)=>a.T===b.T ? a.i-b.i : (a.T<b.T ? -1 : 1));
+  const f = order[ctx.n-ctx.k];
+  return {order, Tu:f.T, failLife:f.i};
+}
+function stopCircuitPlay(){
+  if(circuitState.timer) clearInterval(circuitState.timer);
+  circuitState.timer = null;
+  $('circuitPlay').textContent = '▶ Reproduzir';
+}
+
+function drawCircuit(ctx, alive, times){
+  const {n,k} = ctx;
+  const branches = circuitBranches(n,k);
+  const rows = branches.length, rowH = 66, top = 76, xL = 100, xR = 548, lampX = 652, half = 30;
+  const lastY = top+(rows-1)*rowH, midY = top+(rows-1)*rowH/2;
+  const H = Math.max(lastY+34, midY+76);
+  const ON = '#d99a00', OFF = '#a3b3c0';
+  const lit = alive.filter(Boolean).length >= k;
+  const wire = (x1,y1,x2,y2,on) => '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(on?ON:OFF)+'" stroke-width="'+(on?4:3)+'" stroke-linecap="round"/>';
+  const dot = (x,y,on) => '<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+(on?ON:OFF)+'"/>';
+  const kind = k===n ? 'Série · vida conjunta' : k===1 ? 'Paralelo · último sobrevivente' : 'Ramos em paralelo com '+k+' chaves em série cada · ao menos '+k+' de '+n+' vivas';
+  let out = '<defs><radialGradient id="lampGlow"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffbc13" stop-opacity="0"/></radialGradient></defs>';
+  out += '<text x="20" y="22" style="font-weight:700;fill:#002b55">'+kind+'</text>';
+  out += wire(30, midY, xL, midY, true) + '<circle cx="30" cy="'+midY+'" r="5" fill="#002b55"/><text x="30" y="'+(midY+22)+'" text-anchor="middle">fonte</text>';
+  if(rows>1){
+    out += wire(xL, top, xL, lastY, true) + wire(xR, top, xR, lastY, lit) + dot(xL, midY, true) + dot(xR, midY, lit);
+  }
+  const switchMarkup = (life, c, y, id) => {
+    const color = COLORS[life], on = alive[life], letter = LETTERS[life];
+    const body = on
+      ? '<line x1="'+(c-half)+'" y1="'+y+'" x2="'+(c+half)+'" y2="'+y+'" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>'
+      : '<line x1="'+(c-half)+'" y1="'+y+'" x2="'+(c+half-6)+'" y2="'+(y-26)+'" stroke="'+color+'" stroke-width="5" stroke-linecap="round"/>';
+    const contacts = '<circle cx="'+(c-half)+'" cy="'+y+'" r="5.5" fill="'+color+'"/><circle cx="'+(c+half)+'" cy="'+y+'" r="5.5" fill="'+(on?color:'#fff')+'" stroke="'+color+'" stroke-width="2.5"/>';
+    const T = times[life], finite = isFinite(T);
+    const when = (!on && finite) ? ' · T = '+fmtT(T) : '';
+    const label = '<text x="'+c+'" y="'+(y-36)+'" text-anchor="middle"><tspan font-style="italic" font-weight="700" style="fill:'+color+'">'+letter+'</tspan> · '+(on?'viva':'morta'+when)+'</text>';
+    const tip = finite ? 'Ir ao instante da morte da vida '+letter+' (t = '+fmtT(T)+')' : 'A vida '+letter+' sobrevive além dos dados da tábua';
+    const aria = ' tabindex="0" role="button" aria-label="Vida '+letter+': '+(on?'viva':'morta')+', chave '+(on?'fechada':'aberta')+'. '+tip+'."';
+    return '<g class="sw" data-life="'+life+'" data-id="'+id+'"'+aria+'><title>'+tip+'</title><rect class="hit" x="'+(c-half-6)+'" y="'+(y-52)+'" width="'+(2*half+12)+'" height="66" rx="8"/>'+body+contacts+label+'</g>';
+  };
+  branches.forEach((branch, r)=>{
+    const y = top + r*rowH, m = branch.length, span = (xR-xL-60)/m;
+    let energized = true, prev = xL;
+    branch.forEach((life, j)=>{
+      const c = xL+30+(j+0.5)*span;
+      out += wire(prev, y, c-half, y, energized);
+      out += switchMarkup(life, c, y, 'b'+r+'s'+j);
+      energized = energized && alive[life];
+      prev = c+half;
+    });
+    out += wire(prev, y, xR, y, energized);
+  });
+  out += wire(xR, midY, lampX-26, midY, lit);
+  if(lit) out += '<circle cx="'+lampX+'" cy="'+midY+'" r="48" fill="url(#lampGlow)"/>';
+  out += '<circle cx="'+lampX+'" cy="'+midY+'" r="24" fill="'+(lit?'#ffd24d':'#e9eef2')+'" stroke="'+(lit?'#c98f00':'#9fb0be')+'" stroke-width="3"/>';
+  out += '<path d="M'+(lampX-8)+' '+(midY+9)+' L'+(lampX-4)+' '+(midY-4)+' L'+lampX+' '+(midY+4)+' L'+(lampX+4)+' '+(midY-4)+' L'+(lampX+8)+' '+(midY+9)+'" fill="none" stroke="'+(lit?'#8a5d00':'#9fb0be')+'" stroke-width="2.5" stroke-linejoin="round"/>';
+  out += '<rect x="'+(lampX-11)+'" y="'+(midY+24)+'" width="22" height="11" rx="2" fill="#8d9ba7"/>';
+  out += '<text x="'+lampX+'" y="'+(midY+58)+'" text-anchor="middle" style="font-weight:700;fill:'+(lit?'#8a5d00':'#647585')+'">'+(lit?'Status vivo':'Status extinto')+'</text>';
+  return {svg: out, height: H};
+}
+
+// Linha do tempo: uma barra por vida até a morte e uma barra do status até a falha.
+function drawTimeline(ctx, times, t, info){
+  const n = ctx.n, top = 44, rowH = 44;
+  const xmax = ctx.horizon, axisY = top+(n+1)*rowH, H = axisY+66;
+  const X = v => TL_LEFT + (TL_RIGHT-TL_LEFT)*Math.min(Math.max(v,0),xmax)/xmax;
+  const Tsub = letter => 'T<tspan dy="3" font-size="10">'+letter+'</tspan><tspan dy="-3"></tspan>';
+  const Tu = info.Tu, failed = isFinite(Tu);
+  let out = '';
+  const step = [1,2,5,10,20,25,50].find(s=>xmax/s<=10) || 50;
+  for(let v=0; v<=xmax+1e-9; v+=step){
+    out += '<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+(top-4)+'" y2="'+axisY+'" stroke="#e0e7ed"/>';
+    out += '<line x1="'+X(v)+'" x2="'+X(v)+'" y1="'+axisY+'" y2="'+(axisY+5)+'" stroke="#91a5b6"/><text x="'+X(v)+'" y="'+(axisY+19)+'" text-anchor="middle">'+v+'</text>';
+  }
+  out += '<line x1="'+TL_LEFT+'" x2="'+TL_RIGHT+'" y1="'+axisY+'" y2="'+axisY+'" stroke="#91a5b6"/>';
+  out += '<text x="'+((TL_LEFT+TL_RIGHT)/2)+'" y="'+(axisY+60)+'" text-anchor="middle">Anos desde a contratação</text>';
+  ctx.L.forEach((L, i)=>{
+    const y = top+i*rowH+24, color = COLORS[i], T = times[i], cens = !isFinite(T), Tc = cens ? Math.min(L.len, xmax) : T;
+    out += '<text x="6" y="'+(y+4)+'"><tspan font-style="italic" font-weight="700" style="fill:'+color+'">Vida '+LETTERS[i]+'</tspan> · '+L.age+' anos</text>';
+    out += '<line x1="'+TL_LEFT+'" x2="'+(TL_RIGHT+8)+'" y1="'+y+'" y2="'+y+'" stroke="#263746" stroke-width="2"/><polygon points="'+(TL_RIGHT+14)+','+y+' '+(TL_RIGHT+5)+','+(y-4)+' '+(TL_RIGHT+5)+','+(y+4)+'" fill="#263746"/>';
+    out += '<line x1="'+X(0)+'" x2="'+X(Tc)+'" y1="'+y+'" y2="'+y+'" stroke="'+color+'" stroke-width="6" stroke-linecap="round"/>';
+    out += '<circle cx="'+X(0)+'" cy="'+y+'" r="5" fill="'+color+'"/>';
+    if(cens){
+      if(Tc<xmax) out += '<line x1="'+X(Tc)+'" x2="'+X(xmax)+'" y1="'+y+'" y2="'+y+'" stroke="'+color+'" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" opacity=".55"/>';
+      const left = X(Tc) < TL_RIGHT-230;
+      out += '<text x="'+(left ? X(Tc)+8 : TL_RIGHT-6)+'" y="'+(y-14)+'" text-anchor="'+(left?'start':'end')+'" style="fill:'+color+';font-weight:700">'+Tsub(LETTERS[i])+' &gt; '+fmtT(Tc)+' (além dos dados)</text>';
+    } else {
+      out += '<circle cx="'+X(T)+'" cy="'+y+'" r="5" fill="'+color+'"/>';
+      out += '<line x1="'+X(T)+'" y1="'+y+'" x2="'+(X(T)+10)+'" y2="'+(y-10)+'" stroke="'+color+'" stroke-width="4" stroke-linecap="round"/><circle cx="'+(X(T)+10)+'" cy="'+(y-10)+'" r="4.5" fill="'+color+'"/>';
+      out += '<text x="'+Math.min(X(T)+18, TL_RIGHT-50)+'" y="'+(y-14)+'" style="fill:'+color+';font-weight:700">'+Tsub(LETTERS[i])+' = '+fmtT(T)+'</text>';
+    }
+  });
+  // linha do status (lâmpada): dourada enquanto o status vive, cinza depois da falha
+  const sy = top+n*rowH+24;
+  out += '<text x="6" y="'+(sy+4)+'" style="fill:#8a5d00;font-weight:700">Status (lâmpada)</text>';
+  out += '<line x1="'+X(0)+'" x2="'+X(xmax)+'" y1="'+sy+'" y2="'+sy+'" stroke="#d5dde4" stroke-width="6" stroke-linecap="round"/>';
+  out += '<line x1="'+X(0)+'" x2="'+X(failed ? Tu : xmax)+'" y1="'+sy+'" y2="'+sy+'" stroke="#d99a00" stroke-width="6" stroke-linecap="round"/>';
+  if(failed){
+    out += '<path d="M'+(X(Tu)-6)+' '+(sy-6)+' L'+(X(Tu)+6)+' '+(sy+6)+' M'+(X(Tu)+6)+' '+(sy-6)+' L'+(X(Tu)-6)+' '+(sy+6)+'" stroke="#b23b2e" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+    const tuX = Math.min(Math.max(X(Tu), TL_LEFT+110), TL_RIGHT-110);
+    out += '<line x1="'+X(Tu)+'" x2="'+X(Tu)+'" y1="'+(top-6)+'" y2="'+axisY+'" stroke="#b98100" stroke-width="2.5" stroke-dasharray="6 4"/>';
+    out += '<text x="'+tuX+'" y="'+(top-14)+'" text-anchor="middle" style="fill:#8a5d00;font-weight:700">'+Tsub('u')+' = '+fmtT(Tu)+' · o status falha aqui</text>';
+  } else {
+    out += '<text x="'+((TL_LEFT+TL_RIGHT)/2)+'" y="'+(top-14)+'" text-anchor="middle" style="fill:#8a5d00;font-weight:700">O status não falha dentro dos dados das tábuas</text>';
+  }
+  out += '<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+(top-6)+'" y2="'+(axisY+6)+'" stroke="#263746" stroke-width="2.5"/>';
+  out += '<rect x="'+(X(t)-34)+'" y="'+(axisY+24)+'" width="68" height="19" rx="4" fill="#263746"/><text x="'+X(t)+'" y="'+(axisY+38)+'" text-anchor="middle" style="fill:#fff;font-weight:700">t = '+fmtT(t)+'</text>';
+  return {svg: out, height: H};
+}
+
+function circuitExplanation(ctx){
+  const {n,k,rev} = ctx;
+  const T = names(n).map(l=>'T<sub>'+l+'</sub>').join(', ');
+  let text;
+  if(k===n) text = 'Circuito <strong>em série</strong>. A corrente só passa se todas as chaves estiverem fechadas, isto é, se todas as vidas estiverem vivas. A primeira morte apaga a lâmpada, e T<sub>u</sub> = mín('+T+'). É o status de vida conjunta, com <sub>t</sub>p<sub>u</sub> = Π <sub>t</sub>p<sub>i</sub> por independência.';
+  else if(k===1) text = 'Circuito <strong>em paralelo</strong>. Cada vida é um caminho para a corrente, e a lâmpada continua acesa enquanto ao menos um caminho estiver fechado. Ela só apaga quando a última chave abre, e T<sub>u</sub> = máx('+T+'). É o status de último sobrevivente, com <sub>t</sub>p<sub>u</sub> = 1 − Π (1 − <sub>t</sub>p<sub>i</sub>).';
+  else text = 'Circuito <strong>misto</strong>. Cada ramo reúne '+k+' vidas em série, e há um ramo em paralelo para cada combinação de '+k+' entre '+n+' vidas ('+circuitBranches(n,k).length+' ramos). A lâmpada acende se algum ramo estiver todo fechado, isto é, se houver ao menos '+k+' vidas vivas. T<sub>u</sub> é o '+(n-k+1)+'º menor tempo de vida entre '+T+'. A mesma vida aparece em vários ramos, e abrir uma chave abre todas as suas cópias.';
+  if(rev) text += ' Na anuidade reversível, o circuito mostra o status de referência <var>xy</var>, que governa os prêmios. A renda é paga a <var>y</var> quando a chave de <var>y</var> está fechada e a de <var>x</var> está aberta, com probabilidade <sub>t</sub>p<sub>y</sub> (1 − <sub>t</sub>p<sub>x</sub>).';
+  return text;
+}
+
+// Faixa que responde "quando o status falha?" para o sorteio atual.
+function failureBanner(ctx, times, info){
+  const {n,k,rev} = ctx;
+  const banner = $('failBanner');
+  banner.classList.toggle('ok', !isFinite(info.Tu));
+  let html;
+  if(isFinite(info.Tu)){
+    const ages = ctx.L.map((L,i)=>'<var>'+LETTERS[i]+'</var> '+fmtT(L.age+info.Tu)).join(' · ');
+    html = '<strong>O status falha em t = '+fmtT(info.Tu)+' anos.</strong> É a morte da vida <var>'+LETTERS[info.failLife]+'</var>, a '+(n-k+1)+'ª de '+n+' mortes: a partir daí '+(k===1?'não resta nenhuma vida viva':'restam menos de '+k+' vidas vivas')+' (o status exige ao menos '+k+'). Idades nesse instante: '+ages+'.';
+  } else {
+    html = '<strong>Neste sorteio o status não falha dentro dos dados das tábuas.</strong> Ainda há ao menos '+(k===1?'1 vida viva':k+' vidas vivas')+' ao fim dos dados (t = '+fmtT(ctx.horizon)+' anos).';
+  }
+  if(rev){
+    const tx = times[0], ty = times[1];
+    html += tx<ty ? ' A renda a <var>y</var> é paga de t = '+fmtT(tx)+' até '+(isFinite(ty)?'t = '+fmtT(ty)+' (morte de <var>y</var>)':'o fim dos dados')+'.' : ' Como <var>y</var> não sobrevive a <var>x</var> neste sorteio, não há renda a <var>y</var>.';
+  }
+  banner.innerHTML = html;
+}
+
+// Cronologia das mortes e o efeito de cada uma sobre a lâmpada.
+function chronologyHtml(ctx, info, t){
+  const {n,k} = ctx;
+  let alive = n;
+  let rows = '<tr class="past"><td>0</td><td>Contratação: todas as vidas vivas</td><td>acesa · '+n+' de '+n+' vivas</td></tr>';
+  info.order.forEach(e=>{
+    const L = ctx.L[e.i];
+    if(!isFinite(e.T)){
+      rows += '<tr class="future"><td>além dos dados</td><td>Vida <var>'+LETTERS[e.i]+'</var> ainda viva ao fim da tábua</td><td>—</td></tr>';
+      return;
+    }
+    alive--;
+    const fail = alive===k-1;
+    const effect = fail ? '<strong>apaga: o status falha</strong>' : (alive>=k ? 'acesa' : 'apagada');
+    rows += '<tr class="'+(e.T<=t?'past':'future')+(fail?' fail-row':'')+'"><td>'+fmtT(e.T)+'</td><td>Vida <var>'+LETTERS[e.i]+'</var> morre aos '+fmtT(L.age+e.T)+' anos (a chave abre)</td><td>'+effect+' · '+alive+' de '+n+' vivas</td></tr>';
+  });
+  return '<div class="table chron"><table><caption>Cronologia do sorteio</caption><thead><tr><th>t (anos)</th><th>Evento</th><th>Lâmpada</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+// Todas as combinações de chaves abertas/fechadas, com a probabilidade de cada uma em t.
+function truthTableHtml(ctx, values, alive){
+  const {n,k} = ctx;
+  const known = !values.some(v=>v==null);
+  let lampSum = 0, rows = '';
+  const now = alive.reduce((m,a,i)=>m|(a?1<<i:0), 0);
+  for(let mask=(1<<n)-1; mask>=0; mask--){
+    let count = 0, prob = 1;
+    const cells = [];
+    for(let i=0;i<n;i++){
+      const on = (mask>>i)&1;
+      if(on) count++;
+      if(known) prob *= on ? values[i] : 1-values[i];
+      cells.push('<td style="color:'+COLORS[i]+';font-weight:700">'+(on?'✓':'✗')+'</td>');
+    }
+    const lit = count>=k;
+    if(known && lit) lampSum += prob;
+    rows += '<tr class="'+(lit?'on':'')+(mask===now?' now':'')+'">'+cells.join('')+'<td>'+count+'</td><td>'+(lit?'acesa':'apagada')+'</td><td>'+(known?num(prob):'—')+'</td></tr>';
+  }
+  const head = ctx.L.map((_,i)=>'<th style="color:'+COLORS[i]+'"><var>'+LETTERS[i]+'</var></th>').join('');
+  rows += '<tr class="total"><th scope="row" colspan="'+(n+2)+'">Soma das linhas com a lâmpada acesa = <sub>t</sub>p<sub>u</sub></th><td>'+(known?num(lampSum):'—')+'</td></tr>';
+  return '<div class="table truth"><table><caption>✓ = viva (chave fechada) · ✗ = morta (chave aberta). A linha destacada é o estado atual.</caption><thead><tr>'+head+'<th>Vivas</th><th>Lâmpada</th><th>Probabilidade em t</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
+function paintCircuit(focusId){
+  const ctx = circuitCtx, st = circuitState, t = st.t;
+  ensureCircuitTimes(ctx);
+  const info = failureInfo(ctx, st.times);
+  const alive = st.times.map(T=>T>t);
+  const count = alive.filter(Boolean).length, lit = count >= ctx.k;
+  const circuit = drawCircuit(ctx, alive, st.times);
+  const svg = $('circuitSvg');
+  svg.setAttribute('viewBox', '0 0 760 '+circuit.height);
+  svg.innerHTML = circuit.svg;
+  const tl = drawTimeline(ctx, st.times, t, info);
+  const tsvg = $('timelineSvg');
+  tsvg.setAttribute('viewBox', '0 0 760 '+tl.height);
+  tsvg.innerHTML = tl.svg;
+  tsvg.setAttribute('role', 'slider');
+  tsvg.setAttribute('tabindex', '0');
+  tsvg.setAttribute('aria-label', 'Tempo t na linha do tempo. Use as setas para avançar ou voltar.');
+  tsvg.setAttribute('aria-valuemin', '0');
+  tsvg.setAttribute('aria-valuemax', String(ctx.horizon));
+  tsvg.setAttribute('aria-valuenow', String(Math.round(t*100)/100));
+  tsvg.setAttribute('aria-valuetext', 't = '+fmtT(t)+' anos, lâmpada '+(lit?'acesa':'apagada'));
+  failureBanner(ctx, st.times, info);
+  $('circuitChron').innerHTML = chronologyHtml(ctx, info, t);
+  const open = ctx.L.some(L=>!L.closed);
+  $('circuitHint').textContent = 'Sorteamos um tempo de vida para cada pessoa, pela tábua, com mortes uniformes dentro do ano. Cada chave abre na data da morte, e a linha tracejada marca o instante em que o status falha, Tᵤ. Mova o tempo t no controle, arraste na linha do tempo ou reproduza: a animação pausa quando a lâmpada apaga. Clique em uma chave para ir ao instante da morte daquela vida.'
+    + (open ? ' Há tábua aberta: uma morte sorteada depois do fim dos dados aparece como "além dos dados".' : '');
+  const range = $('circuitT');
+  range.max = ctx.horizon;
+  range.value = String(t);
+  $('circuitTOut').textContent = fmtT(t)+' anos';
+  let live = 'Em t = '+fmtT(t)+': lâmpada '+(lit?'acesa':'apagada')+', '+count+' de '+ctx.n+' vidas vivas (o status exige ao menos '+ctx.k+').';
+  if(isFinite(info.Tu)) live += lit ? ' Faltam '+fmtT(info.Tu-t)+' anos para a falha do status.' : (t-info.Tu<0.005 ? ' Este é o instante da falha do status.' : ' O status falhou em t = '+fmtT(info.Tu)+', há '+fmtT(t-info.Tu)+' anos.');
+  if(ctx.rev) live += ' Renda a y: '+((alive[1] && !alive[0]) ? 'ativa (y viva e x morta).' : 'inativa.');
+  $('circuitLive').textContent = live;
+  // Probabilidades do motor em t
+  const values = ctx.L.map(L=>lifeP(L,t));
+  const pu = statusP(values, ctx.k);
+  let rowsHtml = ctx.L.map((L,i)=>'<tr><th scope="row"><var style="color:'+COLORS[i]+'">'+LETTERS[i]+'</var> · '+label(scenario.lives[i].table)+', '+L.age+' anos</th><td>'+(alive[i]?'fechada (viva)':'aberta (morta)')+'</td><td>'+num(values[i])+(values[i]==null?' <small>(além dos dados)</small>':'')+'</td></tr>').join('');
+  rowsHtml += '<tr class="total"><th scope="row">Status (lâmpada)</th><td>'+(lit?'acesa':'apagada')+'</td><td>'+num(pu)+'</td></tr>';
+  rowsHtml += '<tr><th scope="row">Status já falhou até t, P(T<sub>u</sub> ≤ t) = 1 − <sub>t</sub>p<sub>u</sub></th><td>'+(lit?'ainda não':'já falhou')+'</td><td>'+(pu==null?'—':num(1-pu))+'</td></tr>';
+  if(ctx.rev){
+    const pr = values[0]==null||values[1]==null ? null : values[1]*(1-values[0]);
+    rowsHtml += '<tr><th scope="row">Renda a <var>y</var> (<var>y</var> viva e <var>x</var> morta)</th><td>'+((alive[1]&&!alive[0])?'ativa':'inativa')+'</td><td>'+num(pr)+'</td></tr>';
+  }
+  let formula = '';
+  if(!values.some(v=>v==null)){
+    const head = '<sub>t</sub>p<sub>u</sub> = ';
+    if(ctx.k===ctx.n) formula = head+values.map(num).join(' × ')+' = '+num(pu);
+    else if(ctx.k===1) formula = head+'1 − '+values.map(p=>'(1 − '+num(p)+')').join(' × ')+' = '+num(pu);
+    else formula = head+'P(ao menos '+ctx.k+' chaves fechadas) = '+num(pu)+' (Poisson-binomial)';
+  }
+  $('circuitTable').innerHTML = '<div class="table"><table><caption>Probabilidades em t = '+fmtT(t)+' anos, pelas tábuas</caption><thead><tr><th>Elemento</th><th>Estado em t (sorteio)</th><th>Probabilidade em t</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+    + (formula ? '<p class="formula" style="margin-top:8px">'+formula+'</p>' : '');
+  $('truthTable').innerHTML = truthTableHtml(ctx, values, alive);
+  $('circuitExplain').innerHTML = circuitExplanation(ctx);
+  if(focusId) svg.querySelector('[data-id="'+focusId+'"]')?.focus();
+}
+
+function renderCircuit(){
+  const st = circuitState;
+  try{
+    const s = scenario, rev = isRev(s.product);
+    const L = s.lives.map((l,i)=>prepareLife(tables[l.table], l.age, LETTERS[i]));
+    circuitCtx = {L, n:L.length, rev, k: rev ? L.length : s.k, horizon: Math.max(...L.map(x=>x.len))};
+  }catch(error){
+    circuitCtx = null;
+    stopCircuitPlay();
+    $('circuitBody').hidden = true;
+    $('circuitMsg').textContent = error.message;
+    $('circuitMsg').hidden = false;
+    return;
+  }
+  $('circuitBody').hidden = false;
+  $('circuitMsg').hidden = true;
+  const sig = JSON.stringify(scenario.lives);
+  if(st.sig !== sig){
+    st.sig = sig; st.times = null; st.rng = null;
+    st.t = 0;
+    stopCircuitPlay();
+  }
+  st.t = Math.min(st.t, circuitCtx.horizon);
+  paintCircuit();
+}
+
+// Clicar na chave leva o cursor ao instante da morte daquela vida.
+function jumpToLife(g){
+  if(!g || !circuitCtx) return;
+  const i = Number(g.dataset.life);
+  ensureCircuitTimes(circuitCtx);
+  const T = circuitState.times[i];
+  stopCircuitPlay();
+  circuitState.t = isFinite(T) ? T : Math.min(circuitCtx.L[i].len, circuitCtx.horizon);
+  paintCircuit(g.dataset.id);
+}
+$('circuitSvg').addEventListener('click', event=>jumpToLife(event.target.closest('.sw')));
+$('circuitSvg').addEventListener('keydown', event=>{
+  if(event.key!=='Enter' && event.key!==' ') return;
+  const g = event.target.closest('.sw');
+  if(!g) return;
+  event.preventDefault();
+  jumpToLife(g);
+});
+function setCircuitT(value){
+  circuitState.t = Math.max(0, Math.min(circuitCtx.horizon, value));
+}
+$('circuitT').addEventListener('input', ()=>{
+  if(!circuitCtx) return;
+  stopCircuitPlay();
+  setCircuitT(Number($('circuitT').value));
+  paintCircuit();
+});
+$('circuitDraw').addEventListener('click', ()=>{
+  if(!circuitCtx) return;
+  stopCircuitPlay();
+  circuitState.times = null;
+  circuitState.t = 0;
+  paintCircuit();
+});
+$('circuitSeed').addEventListener('change', ()=>{
+  if(!circuitCtx || !$('circuitSeed').checkValidity()) return;
+  circuitState.rng = null; circuitState.times = null; circuitState.t = 0;
+  stopCircuitPlay();
+  paintCircuit();
+});
+$('circuitJump').addEventListener('click', ()=>{
+  if(!circuitCtx) return;
+  stopCircuitPlay();
+  ensureCircuitTimes(circuitCtx);
+  const Tu = failureInfo(circuitCtx, circuitState.times).Tu;
+  circuitState.t = isFinite(Tu) ? Tu : circuitCtx.horizon;
+  paintCircuit();
+});
+$('circuitPlay').addEventListener('click', ()=>{
+  const st = circuitState, ctx = circuitCtx;
+  if(!ctx) return;
+  if(st.timer){ stopCircuitPlay(); return; }
+  ensureCircuitTimes(ctx);
+  const Tu = failureInfo(ctx, st.times).Tu;
+  if(st.t >= (isFinite(Tu) ? Tu : ctx.horizon)) st.t = 0;
+  $('circuitPlay').textContent = '❚❚ Pausar';
+  st.timer = setInterval(()=>{
+    const prev = st.t, next = Math.min(ctx.horizon, prev + ctx.horizon/200);
+    if(isFinite(Tu) && prev<Tu && next>=Tu){ st.t = Tu; stopCircuitPlay(); paintCircuit(); return; }
+    st.t = next;
+    paintCircuit();
+    if(next >= ctx.horizon) stopCircuitPlay();
+  }, 50);
+});
+(function(){
+  const svg = $('timelineSvg');
+  const set = event => {
+    if(!circuitCtx) return;
+    const box = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const x = (event.clientX-box.left)/box.width*vb.width;
+    const v = (x-TL_LEFT)/(TL_RIGHT-TL_LEFT)*circuitCtx.horizon;
+    setCircuitT(Math.round(v*4)/4);
+    stopCircuitPlay();
+    paintCircuit();
+  };
+  svg.addEventListener('pointerdown', event=>{ svg.setPointerCapture?.(event.pointerId); set(event); });
+  svg.addEventListener('pointermove', event=>{ if(event.buttons & 1) set(event); });
+  svg.addEventListener('keydown', event=>{
+    if(!circuitCtx) return;
+    const t = circuitState.t, h = circuitCtx.horizon;
+    const next = {ArrowRight:t+1, ArrowUp:t+1, ArrowLeft:t-1, ArrowDown:t-1, PageUp:t+5, PageDown:t-5, Home:0, End:h}[event.key];
+    if(next===undefined) return;
+    event.preventDefault();
+    stopCircuitPlay();
+    setCircuitT(next);
+    paintCircuit();
+    svg.focus();
+  });
+})();
 
 // ---------- Inicialização ----------
 ['chart','sampleChart','histChart'].forEach(setupHover);
