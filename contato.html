@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Halley - Contato</title>
+    <meta name="description" content="Fale com a equipe do Portal Halley: dúvidas, sugestões e suporte acadêmico.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Portal Halley - Contato">
+    <meta property="og:description" content="Fale com a equipe do Portal Halley: dúvidas, sugestões e suporte acadêmico.">
 
     <!-- 1. IMPORTANTE: Link do Bootstrap (Sem isso nada funciona) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -81,20 +86,21 @@
         <div class="row g-5">
             <div class="col-lg-7">
                 <div class="bg-white p-4 rounded shadow-sm">
-                    <form>
+                    <form id="form-contato">
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Nome <span style="color:#db4433;">*</span></label>
-                            <input type="text" class="form-control" placeholder="Seu nome">
+                            <label for="contato-nome" class="form-label fw-bold">Nome <span style="color:#db4433;">*</span></label>
+                            <input type="text" class="form-control" id="contato-nome" name="nome" placeholder="Seu nome" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-bold">E-mail <span style="color:#db4433;">*</span></label>
-                            <input type="email" class="form-control" placeholder="nome@exemplo.com">
+                            <label for="contato-email" class="form-label fw-bold">E-mail <span style="color:#db4433;">*</span></label>
+                            <input type="email" class="form-control" id="contato-email" name="email" placeholder="nome@exemplo.com" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Mensagem <span style="color:#db4433;">*</span></label>
-                            <textarea class="form-control" rows="5"></textarea>
+                            <label for="contato-msg" class="form-label fw-bold">Mensagem <span style="color:#db4433;">*</span></label>
+                            <textarea class="form-control" id="contato-msg" name="mensagem" rows="5" required></textarea>
                         </div>
-                        <button class="btn btn-primary w-100 fw-bold py-2">ENVIAR</button>
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">ENVIAR</button>
+                        <p class="small text-muted mt-3 mb-0">Ao enviar, seu aplicativo de e-mail abrirá com a mensagem pronta para ser enviada à equipe.</p>
                     </form>
                 </div>
             </div>
@@ -118,37 +124,42 @@
         <div class="row">
             <div class="col-lg-6 h-100 text-center text-lg-start my-auto">
                 <ul class="list-inline mb-2">
-                    <li class="list-inline-item"><a href="#!">About</a></li>
+                    <li class="list-inline-item"><a href="quem-somos.html">Quem Somos</a></li>
                     <li class="list-inline-item">⋅</li>
-                    <li class="list-inline-item"><a href="#!">Contact</a></li>
+                    <li class="list-inline-item"><a href="materiais.html">Materiais</a></li>
                     <li class="list-inline-item">⋅</li>
-                    <li class="list-inline-item"><a href="#!">Terms of Use</a></li>
+                    <li class="list-inline-item"><a href="interfaces.html">Interfaces de Cálculo</a></li>
                     <li class="list-inline-item">⋅</li>
-                    <li class="list-inline-item"><a href="#!">Privacy Policy</a></li>
+                    <li class="list-inline-item"><a href="contato.html">Contato</a></li>
                 </ul>
                 <p class="text-white-50 small mb-4 mb-lg-0">&copy; 2026 Portal Halley - UNIFAL-MG. Todos os direitos reservados.</p>
             </div>
             <div class="col-lg-6 h-100 text-center text-lg-end my-auto">
                 <ul class="list-inline mb-0">
-                    <li class="list-inline-item me-4">
-                        <a href="#!"><i class="bi-github fs-3"></i></a>
-                    </li>
-                    <li class="list-inline-item me-4">
-                        <a href="#!"><i class="bi-facebook fs-3"></i></a>
-                    </li>
-                    <li class="list-inline-item me-4">
-                        <a href="#!"><i class="bi-twitter fs-3"></i></a>
-                    </li>
                     <li class="list-inline-item">
-                        <a href="#!"><i class="bi-instagram fs-3"></i></a>
+                        <a href="https://github.com/walefmachado/new-portal-halley" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto no GitHub"><i class="bi-github fs-3"></i></a>
                     </li>
                 </ul>
             </div>
         </div>
     </div>
+    </footer>
+
     
     <!-- Scripts Necessários -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="script.js"></script>
+    <script>
+        // Abre o aplicativo de e-mail com a mensagem preenchida (o site é estático e não tem servidor para envio)
+        document.getElementById('form-contato').addEventListener('submit', function (e) {
+            e.preventDefault();
+            var nome = document.getElementById('contato-nome').value.trim();
+            var email = document.getElementById('contato-email').value.trim();
+            var msg = document.getElementById('contato-msg').value.trim();
+            var assunto = 'Contato pelo Portal Halley - ' + nome;
+            var corpo = 'Nome: ' + nome + '\nE-mail: ' + email + '\n\n' + msg;
+            window.location.href = 'mailto:portalhalley@unifal-mg.edu.br?subject=' + encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+        });
+    </script>
 </body>
 </html>

@@ -1,4 +1,3 @@
-<script>
 // Permite que o link principal do dropdown seja clicável em telas grandes
 document.querySelectorAll('.nav-item.dropdown').forEach(function(everyitem){
     everyitem.addEventListener('mouseover', function(e){
@@ -27,4 +26,3 @@ document.querySelectorAll('.dropdown-toggle').forEach(function(element){
         }
     });
 });
-</script>

@@ -192,8 +192,32 @@ a.text-muted:hover {
     color: #0056b3 !important;
 }
 
-.dropdown:hover .dropdown-menu {
-        display: block;
-        margin-top: 0;
+/* Links do rodapé */
+footer.footer a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+footer.footer a:hover {
+    color: #fff;
+}
+
+/* Carrossel no celular: mantém título visível e reduz a altura */
+@media (max-width: 767.98px) {
+    .overlay-carousel {
+        height: 45vh;
+        min-height: 300px;
+    }
+    .carousel-caption {
+        bottom: 25%;
+        left: 8%;
+        right: 8%;
+    }
+    .carousel-caption h1,
+    .carousel-caption h2 {
+        font-size: 1.75rem;
+    }
+    .carousel-caption .lead {
+        font-size: 1rem;
     }
 }

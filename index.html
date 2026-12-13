@@ -4,11 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Halley | Educação Atuarial</title>
+    <meta name="description" content="Portal Halley: notas de aula, interfaces de cálculo e notícias para estudantes e profissionais de Ciências Atuariais. Projeto da UNIFAL-MG.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Portal Halley | Educação Atuarial">
+    <meta property="og:description" content="Portal Halley: notas de aula, interfaces de cálculo e notícias para estudantes e profissionais de Ciências Atuariais. Projeto da UNIFAL-MG.">
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="assets/cometa.png" />
     <link rel="stylesheet" href="style.css">
 
@@ -78,15 +83,15 @@
     <!-- Hero Section -->
 <div id="carouselPortalHalley" class="carousel slide carousel-fade" data-bs-ride="carousel">
     <div class="carousel-indicators">
-        <button type="button" data-bs-target="#carouselPortalHalley" data-bs-slide-to="0" class="active"></button>
-        <button type="button" data-bs-target="#carouselPortalHalley" data-bs-slide-to="1"></button>
-        <button type="button" data-bs-target="#carouselPortalHalley" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#carouselPortalHalley" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carouselPortalHalley" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carouselPortalHalley" data-bs-slide-to="2" aria-label="Slide 3"></button>
     </div>
 
     <div class="carousel-inner">
         <div class="carousel-item active" data-bs-interval="5000">
             <div class="overlay-carousel" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
-                <div class="carousel-caption d-none d-md-block">
+                <div class="carousel-caption">
                     <h1 class="display-4 fw-bold">Portal Halley</h1>
                     <p class="lead">Excelência em Educação Atuarial e Estatística.</p>
                 </div>
@@ -99,17 +104,18 @@
             rel="noopener noreferrer"
             class="text-decoration-none text-white">
             <div class="overlay-carousel" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1350&q=80');">
-                <div class="carousel-caption d-none d-md-block">
-                    <h1 class="display-4 fw-bold">Laboratório de Produtos Atuariais</h1>
+                <div class="carousel-caption">
+                    <h2 class="display-4 fw-bold">Laboratório de Produtos Atuariais</h2>
                     <p class="lead">Interfaces de cálculo dinâmicas para suporte acadêmico.</p>
                 </div>
             </div>
+            </a>
         </div>
 
         <div class="carousel-item" data-bs-interval="5000">
             <div class="overlay-carousel" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1573164574572-cb89e39749b4?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');">
-                <div class="carousel-caption d-none d-md-block">
-                    <h1 class="display-4 fw-bold">Comunidade Atuarial</h1>
+                <div class="carousel-caption">
+                    <h2 class="display-4 fw-bold">Comunidade Atuarial</h2>
                     <p class="lead">O ponto de encontro para estudantes e profissionais.</p>
                 </div>
             </div>
@@ -117,10 +123,12 @@
     </div>
 
     <button class="carousel-control-prev" type="button" data-bs-target="#carouselPortalHalley" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
     </button>
     <button class="carousel-control-next" type="button" data-bs-target="#carouselPortalHalley" data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Próximo</span>
     </button>
 </div>
 
@@ -211,13 +219,13 @@
         <div class="row">
             <div class="col-lg-6 h-100 text-center text-lg-start my-auto">
                 <ul class="list-inline mb-2">
-                    <li class="list-inline-item"><a href="#!">About</a></li>
+                    <li class="list-inline-item"><a href="quem-somos.html">Quem Somos</a></li>
                     <li class="list-inline-item">⋅</li>
-                    <li class="list-inline-item"><a href="#!">Contact</a></li>
+                    <li class="list-inline-item"><a href="materiais.html">Materiais</a></li>
                     <li class="list-inline-item">⋅</li>
-                    <li class="list-inline-item"><a href="#!">Terms of Use</a></li>
+                    <li class="list-inline-item"><a href="interfaces.html">Interfaces de Cálculo</a></li>
                     <li class="list-inline-item">⋅</li>
-                    <li class="list-inline-item"><a href="#!">Privacy Policy</a></li>
+                    <li class="list-inline-item"><a href="contato.html">Contato</a></li>
                 </ul>
                 <p class="text-white-50 small mb-4 mb-lg-0">
   &copy; 2026 Portal Halley - UNIFAL-MG. Todos os direitos reservados.
@@ -228,22 +236,15 @@
             </div>
             <div class="col-lg-6 h-100 text-center text-lg-end my-auto">
                 <ul class="list-inline mb-0">
-                    <li class="list-inline-item me-4">
-                        <a href="#!"><i class="bi-github fs-3"></i></a>
-                    </li>
-                    <li class="list-inline-item me-4">
-                        <a href="#!"><i class="bi-facebook fs-3"></i></a>
-                    </li>
-                    <li class="list-inline-item me-4">
-                        <a href="#!"><i class="bi-twitter fs-3"></i></a>
-                    </li>
                     <li class="list-inline-item">
-                        <a href="#!"><i class="bi-instagram fs-3"></i></a>
+                        <a href="https://github.com/walefmachado/new-portal-halley" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto no GitHub"><i class="bi-github fs-3"></i></a>
                     </li>
                 </ul>
             </div>
         </div>
     </div>
+    </footer>
+
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
