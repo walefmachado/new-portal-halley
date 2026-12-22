@@ -1,0 +1,8 @@
+.halley-pwa{box-sizing:border-box;max-width:1160px;margin:12px auto;padding:12px 16px;background:#fff;border:1px solid #cbd8e4;border-left:4px solid #ffbc13;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#003366;font:14px/1.45 system-ui,sans-serif;text-align:left}
+.halley-pwa-info{display:grid;gap:2px}.halley-pwa-info span{font-size:12px;color:#526575}
+.halley-pwa-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.halley-pwa-actions a,.halley-pwa-actions button{font:600 13px system-ui,sans-serif;border:1px solid #c7d4e1;padding:9px 11px;background:#fff;color:#003366;text-decoration:none;border-radius:6px;cursor:pointer;min-height:36px;box-sizing:border-box}
+.halley-pwa-actions button{background:#003366;color:white;border-color:#003366}.halley-pwa-actions [hidden]{display:none!important}
+.halley-pwa-actions a:focus-visible,.halley-pwa-actions button:focus-visible{outline:3px solid #ffbc13}
+@media(max-width:600px){.halley-pwa{margin:8px;padding:10px}.halley-pwa-actions a,.halley-pwa-actions button{min-height:44px;display:inline-flex;align-items:center}}
+@media print{.halley-pwa{display:none!important}}

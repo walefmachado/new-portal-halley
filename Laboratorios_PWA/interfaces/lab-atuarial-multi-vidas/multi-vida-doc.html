@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação do Laboratório de Produtos Atuariais de Múltiplas Vidas | MATEMÁTICA ATUARIAL</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+    margin: 0;
+    background: #f4f7f6;
+    color: #263746;
+    font: 15px/1.6 'Roboto', system-ui, sans-serif;
+}
+
+/* Cabeçalho no padrão do portal */
+header {
+    background: linear-gradient(125deg, #002b55, #003366);
+    color: #fff;
+    padding: 40px max(24px, calc((100% - 1052px) / 2));
+    border-bottom: 5px solid #ffbc13;
+}
+header .eyebrow {
+    color: #ffcf55;
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 750;
+    letter-spacing: .15em;
+}
+header h1 {
+    font-size: clamp(29px, 4.1vw, 51px);
+    letter-spacing: -.045em;
+    line-height: 1.12;
+    margin: 8px 0 12px;
+}
+header p { color: #e1eaf2; margin: 6px 0; max-width: 670px; }
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #ffbc13;
+    color: #002244;
+    font-weight: 700;
+    text-decoration: none;
+}
+.btn:hover { background: #ffcf55; }
+
+/* Layout */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+nav.toc {
+    position: sticky;
+    top: 16px;
+    background: #fff;
+    border: 1px solid #d9e2e9;
+    border-radius: 15px;
+    padding: 18px;
+}
+nav.toc h2 { font-size: 16px; margin: 0 0 10px; color: #002b55; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+nav.toc a {
+    display: block;
+    padding: 6px 8px;
+    border-radius: 7px;
+    color: #003366;
+    text-decoration: none;
+    font-weight: 500;
+}
+nav.toc a:hover { background: #e8f0f7; }
+
+article { display: grid; gap: 18px; min-width: 0; }
+section {
+    background: #fff;
+    border: 1px solid #d9e2e9;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0, 43, 85, .045);
+}
+section h2 {
+    font-size: 22px;
+    letter-spacing: -.025em;
+    color: #002b55;
+    margin: 0 0 12px;
+    border-bottom: 3px solid #003366;
+    display: inline-block;
+    padding-bottom: 6px;
+}
+section h3 { font-size: 17px; color: #002b55; margin: 20px 0 8px; }
+section p { margin: 0 0 10px; }
+section ol, section ul { margin: 0; padding-left: 22px; }
+section li { margin-bottom: 8px; }
+section li:last-child { margin-bottom: 0; }
+section .table { margin: 12px 0; }
+code {
+    background: #eaf0f5;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: .92em;
+}
+var { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+a { color: #003366; }
+:focus-visible { outline: 3px solid #ffbc13; outline-offset: 2px; }
+.ov { text-decoration: overline; }
+
+.table { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #e4eaf0; }
+thead th { background: #eaf0f5; color: #002b55; }
+tbody th { color: #002b55; width: 28%; min-width: 150px; }
+tbody tr:nth-child(even) { background: #f8fafb; }
+
+.note {
+    background: #fff7e5;
+    border: 1px solid #f0d58e;
+    color: #624a12;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+footer {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 24px 24px;
+    color: #647585;
+    font-size: 13px;
+}
+
+@media (max-width: 850px) {
+    main { grid-template-columns: 1fr; }
+    nav.toc { position: static; }
+}
+@media (max-width: 540px) {
+    main { padding: 12px; }
+    section { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="eyebrow">Matemática atuarial · Múltiplas vidas</div>
+    <h1>Documentação do Laboratório de Produtos Atuariais de Múltiplas Vidas</h1>
+    <p>Guia de uso: como montar o grupo de vidas e o status, configurar um contrato, interpretar os resultados, simular tempos de vida e exportar os dados.</p>
+</header>
+
+<main>
+<nav class="toc" aria-label="Nesta página">
+    <h2>Nesta página</h2>
+    <ul>
+        <li><a href="#sobre">Sobre o laboratório</a></li>
+        <li><a href="#primeiro-calculo">1. Primeiro cálculo</a></li>
+        <li><a href="#contrato">2. Configurar o contrato</a></li>
+        <li><a href="#resultados">3. Ler os resultados</a></li>
+        <li><a href="#simulacao">4. Simular o status</a></li>
+        <li><a href="#exportar">5. Exportar e explorar</a></li>
+        <li><a href="#referencias">Referências</a></li>
+    </ul>
+</nav>
+
+<article>
+<section id="sobre">
+    <h2>Sobre o laboratório</h2>
+    <p>O laboratório permite estudar como a mortalidade de duas a quatro pessoas, o critério de sobrevivência do grupo, os juros e as datas de pagamento afetam seguros de vida e anuidades. Você pode calcular prêmios puros e reservas, comparar status de sobrevivência, trabalhar com a anuidade reversível, visualizar o status como um circuito elétrico e simular tempos futuros de vida.</p>
+    <p>Cada pessoa tem a sua própria tábua biométrica e a sua idade, e as vidas são tratadas como independentes. O painel usa as mesmas tábuas do laboratório de uma vida e funciona no navegador, inclusive offline. O R é necessário apenas se você quiser executar o script exportado.</p>
+
+    <h3>O que é um status de sobrevivência</h3>
+    <p>Com mais de uma vida, o contrato depende de um <strong>status</strong>: uma regra que diz quando o grupo ainda é considerado vivo. Os benefícios e os prêmios são calculados sobre o status, não sobre cada pessoa separadamente.</p>
+    <div class="table">
+    <table>
+        <thead><tr><th>Status</th><th>Está vivo enquanto</th><th>Se extingue</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Vida conjunta (todas vivas)</th><td>todas as vidas estiverem vivas.</td><td>na primeira morte.</td></tr>
+            <tr><th scope="row">Último sobrevivente (ao menos uma viva)</th><td>ao menos uma vida estiver viva.</td><td>na última morte.</td></tr>
+            <tr><th scope="row">Ao menos <var>k</var> vivas de <var>n</var></th><td>houver <var>k</var> ou mais vidas vivas. Vale para 1 &lt; <var>k</var> &lt; <var>n</var>, com três ou quatro vidas.</td><td>na morte de ordem <var>n</var> − <var>k</var> + 1.</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p>Com duas vidas <var>x</var> e <var>y</var>, a vida conjunta é indicada por <var>xy</var> e o último sobrevivente por <span class="ov"><var>xy</var></span>. Por independência, <sub><var>t</var></sub><var>p</var><sub><var>xy</var></sub> = <sub><var>t</var></sub><var>p</var><sub><var>x</var></sub> · <sub><var>t</var></sub><var>p</var><sub><var>y</var></sub> e <sub><var>t</var></sub><var>p</var><sub><span class="ov"><var>xy</var></span></sub> = <sub><var>t</var></sub><var>p</var><sub><var>x</var></sub> + <sub><var>t</var></sub><var>p</var><sub><var>y</var></sub> − <sub><var>t</var></sub><var>p</var><sub><var>xy</var></sub>. Para <var>n</var> vidas, a probabilidade de haver ao menos <var>k</var> vivas é obtida pela distribuição do número de sobreviventes (Poisson-binomial). No texto da página, <sub><var>t</var></sub><var>p</var><sub><var>u</var></sub> é a probabilidade de o status estar vivo após <var>t</var> anos.</p>
+</section>
+
+<section id="primeiro-calculo">
+    <h2>1. Faça um primeiro cálculo</h2>
+    <p>Este exercício mostra como conferir o prêmio diretamente na tábua, combinando duas vidas.</p>
+    <ol>
+        <li>Clique em <strong>Exemplo 9.11</strong> na barra de exemplos. Ele carrega um seguro temporário com duas vidas na tábua <strong>AT 49 MALE</strong> e o status <strong>Vida conjunta</strong>.</li>
+        <li>Em <strong>Vida x</strong>, mantenha a tábua <strong>AT 49 MALE</strong> e informe a idade <strong>40</strong>. Em <strong>Vida y</strong>, mantenha <strong>AT 49 MALE</strong> e informe a idade <strong>50</strong>.</li>
+        <li>Altere o <strong>Prazo</strong> para <strong>1</strong> ano, os <strong>Juros efetivos</strong> para <strong>0</strong> e o <strong>Capital segurado</strong> para <strong>1</strong>.</li>
+        <li>Mantenha <strong>Diferimento</strong> em <strong>0</strong>, <strong>Fim do ano da extinção</strong>, prêmios <strong>Anuais</strong> e <strong>Anos de prêmios</strong> em branco.</li>
+        <li>Confira os cartões de resultado. O <strong>Prêmio puro único</strong> e o <strong>Prêmio puro anual</strong> devem mostrar <strong>R$ 0,00857</strong> na tela (valor arredondado a cinco casas decimais). Na <strong>Memória de cálculo</strong>, procure o mesmo valor na coluna <var>q</var><sub><var>u</var>+<var>t</var></sub>, na linha do ano 0.</li>
+        <li>Em <strong>Status de sobrevivência</strong>, escolha <strong>Último sobrevivente</strong>. O prêmio cai para <strong>R$ 0,00001</strong>.</li>
+        <li>Role até <strong>Analogia com circuitos elétricos</strong>. Com o status último sobrevivente, as duas vidas estão em paralelo. O painel sorteou uma morte para cada pessoa. Clique em <strong>Ir à falha</strong> para levar o cursor ao instante <var>T</var><sub><var>u</var></sub>, em que a lâmpada apaga, que aqui é a morte da segunda vida. Depois clique em cada chave: o cursor vai ao instante da morte daquela vida, e a lâmpada só apaga quando a segunda chave abre.</li>
+    </ol>
+    <p style="margin-top:12px">O seguro paga 1 se o status se extinguir no primeiro ano. Com juros de 0%, o valor presente de R$ 1 é R$ 1. Na vida conjunta, o status se extingue se ao menos uma das duas pessoas morrer no ano. Logo, o prêmio único é 1 − (1 − <var>q</var><sub>40</sub>)(1 − <var>q</var><sub>50</sub>) = 1 − 0,997975 × 0,993443 ≈ 0,008569. No último sobrevivente, o status só se extingue se as duas pessoas morrerem no ano, o que dá <var>q</var><sub>40</sub> · <var>q</var><sub>50</sub> = 0,002025 × 0,006557 ≈ 0,0000133. A tela mostra 0,00001, porque arredonda a cinco casas decimais. Como há um único prêmio anual antecipado, pago na contratação, ele coincide com o prêmio único.</p>
+</section>
+
+<section id="contrato">
+    <h2>2. Configure o contrato</h2>
+    <div class="table">
+    <table>
+        <thead><tr><th>Campo</th><th>Como usar</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Produto</th><td>Escolha um dos oito produtos descritos na segunda tabela desta seção.</td></tr>
+            <tr><th scope="row">Status de sobrevivência</th><td>Escolha quando o contrato está vivo. A lista começa na vida conjunta e termina no último sobrevivente, com o símbolo do status entre parênteses. Com três ou quatro vidas, aparecem também os status intermediários. O campo fica oculto na anuidade reversível.</td></tr>
+            <tr><th scope="row">Vida x, Vida y e demais vidas</th><td>Cada cartão tem a sua <strong>Tábua biométrica</strong> e a sua <strong>Idade</strong>, de 0 a 125 anos. Use <strong>+ Vida</strong> e <strong>− Vida</strong> para trabalhar com 2 a 4 vidas. A vida adicionada começa com a tábua e a idade da última. Ao adicionar uma vida, o status passa a ser a vida conjunta; confira-o antes de interpretar os resultados.</td></tr>
+            <tr><th scope="row">Juros efetivos (% a.a.)</th><td>Digite a taxa anual em porcentagem, de −25 a 100. Use <strong>3</strong> para 3% ao ano. O desconto de um pagamento no tempo <var>t</var> é (1 + <var>i</var>)<sup>−<var>t</var></sup>, com <var>i</var> em forma decimal.</td></tr>
+            <tr><th scope="row">Diferimento e Prazo</th><td>O diferimento conta desde a contratação. Nos produtos temporários, o prazo começa após o diferimento. Por exemplo, diferimento de 2 anos e prazo de 5 anos levam ao vencimento em <var>t</var> = 7. O seguro vitalício e a anuidade vitalícia não têm prazo.</td></tr>
+            <tr><th scope="row">Capital segurado ou Renda por pagamento</th><td>Informe o capital do seguro ou o valor de cada parcela da renda. Uma renda mensal de R$ 5.000 corresponde a <strong>5.000 por pagamento</strong>.</td></tr>
+            <tr><th scope="row">Pagamento por morte do status</th><td>Aparece nos produtos com cobertura por morte: seguro temporário, seguro vitalício e dotal misto. Escolha <strong>Fim do ano da extinção</strong> ou <strong>Momento da extinção</strong>. A extinção do status é a morte que o encerra: a primeira na vida conjunta e a última no último sobrevivente.</td></tr>
+            <tr><th scope="row">Frequência da renda e Momento da renda</th><td>Aparecem nas anuidades. Escolha pagamentos anuais ou mensais. A renda antecipada é paga no início de cada período. A postecipada é paga no fim, se o status estiver vivo na data.</td></tr>
+            <tr><th scope="row">Prêmios antecipados e Anos de prêmios</th><td>Escolha prêmios anuais ou mensais, pagos enquanto o status de referência estiver vivo dentro do prazo informado. O campo em branco estende o pagamento até o fim do contrato. Para financiar uma renda durante o diferimento, informe o prazo de contribuição.</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <div class="table">
+    <table>
+        <thead><tr><th>Produto</th><th>Quando há benefício</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Seguro temporário</th><td>Se o status se extinguir durante a cobertura.</td></tr>
+            <tr><th scope="row">Seguro vitalício</th><td>Se o status se extinguir após o início da cobertura vitalícia.</td></tr>
+            <tr><th scope="row">Dotal puro</th><td>Se o status estiver vivo no vencimento.</td></tr>
+            <tr><th scope="row">Dotal misto</th><td>Se o status se extinguir durante a cobertura ou se estiver vivo no vencimento. Os dois eventos são mutuamente exclusivos.</td></tr>
+            <tr><th scope="row">Anuidade temporária</th><td>Em cada data prevista durante o prazo, enquanto o status estiver vivo.</td></tr>
+            <tr><th scope="row">Anuidade vitalícia</th><td>Em cada data prevista a partir do início da renda, enquanto o status estiver vivo.</td></tr>
+            <tr><th scope="row">Anuidade reversível temporária</th><td>Em cada data prevista durante o prazo, para <var>y</var>, depois da morte de <var>x</var>, enquanto <var>y</var> estiver viva.</td></tr>
+            <tr><th scope="row">Anuidade reversível vitalícia</th><td>Em cada data prevista a partir do início da renda, para <var>y</var>, depois da morte de <var>x</var>, enquanto <var>y</var> estiver viva.</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <h3>Anuidade reversível</h3>
+    <p>A anuidade reversível envolve exatamente duas vidas. Ao escolhê-la, o campo de status desaparece, os botões <strong>+ Vida</strong> e <strong>− Vida</strong> ficam desativados e os cartões das vidas além da segunda ficam ocultos. A <strong>Vida x</strong> é quem paga os prêmios e cuja morte inicia a renda. A <strong>Vida y</strong> é a beneficiária.</p>
+    <p>A parcela da data <var>t</var> é paga com probabilidade <sub><var>t</var></sub><var>p</var><sub><var>y</var></sub> (1 − <sub><var>t</var></sub><var>p</var><sub><var>x</var></sub>): <var>y</var> viva e <var>x</var> já morta. O status de referência para prêmios e reservas é a vida conjunta <var>xy</var>, e os prêmios são pagos enquanto as duas estiverem vivas. Vale a relação ä<sub><var>x</var>|<var>y</var></sub> = ä<sub><var>y</var></sub> − ä<sub><var>xy</var></sub>, que o painel confere em <strong>Comparar status</strong>.</p>
+
+    <h3>O que as tábuas informam</h3>
+    <p>O quadro <strong>Tábuas e status</strong> mostra, para cada vida, as idades mínima e máxima registradas na tábua e a <strong>expectativa de vida futura</strong> na idade informada. Com duas ou mais vidas, ele acrescenta a expectativa de vida do status. Na vida conjunta ela é menor do que a de qualquer vida isolada, e no último sobrevivente é maior. Se a tábua não tiver <var>q</var><sub><var>x</var></sub> = 1, o painel informa a expectativa restrita ao horizonte coberto pelos dados.</p>
+    <p>Quando o contrato pede probabilidades além do limite de uma tábua aberta, o painel não calcula e informa quantos anos os dados cobrem. Reduza o diferimento ou o prazo, ou escolha tábuas que encerrem em <var>q</var><sub><var>x</var></sub> = 1.</p>
+    <p>Nos produtos vitalícios, se o status ainda pode estar vivo ao fim dos dados de uma tábua aberta, o laboratório calcula só os anos com dados e mostra um <strong>aviso amarelo</strong> acima dos resultados, com a probabilidade que ficou de fora. Nesse caso os valores são os de um contrato com o horizonte dos dados, e não os de um vitalício completo. O gráfico, a memória de cálculo e a comparação de status usam o mesmo horizonte. Tábuas que não chegam a <var>q</var><sub><var>x</var></sub> = 1, mas cuja sobrevivência ao fim dos dados é menor que 10<sup>−9</sup> (como a BENTZIEN), são tratadas como encerradas e não geram o aviso. A simulação continua exigindo tábuas encerradas.</p>
+
+    <h3>Como é tratada a distribuição dos óbitos</h3>
+    <p>A tábua fornece a probabilidade de morte ao longo de cada ano inteiro. O painel supõe <strong>distribuição uniforme dos óbitos (DUO)</strong> dentro de cada ano para cada vida separadamente. A sobrevivência do status em idades fracionárias é obtida combinando as probabilidades individuais por independência. Isso vale para as datas de pagamento mensal e para o pagamento no momento da extinção. Neste último caso, o painel integra numericamente, por quadratura de Gauss-Legendre, o desconto ao longo de cada ano, e a aproximação está na hipótese sobre a distribuição das mortes dentro do ano.</p>
+</section>
+
+<section id="resultados">
+    <h2>3. Leia os resultados</h2>
+    <div class="table">
+    <table>
+        <thead><tr><th>Resultado</th><th>Interpretação</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Prêmio puro único</th><td>Valor presente esperado dos benefícios na contratação, sob o status escolhido.</td></tr>
+            <tr><th scope="row">Prêmio puro anual ou mensal</th><td>Valor de cada prêmio antecipado. É o prêmio puro único dividido pelo valor presente esperado de uma sequência de prêmios unitários, pagos enquanto o status de referência estiver vivo, com a frequência e o prazo escolhidos. Esse divisor aparece como <strong>Fator dos prêmios</strong> no resumo da Memória de cálculo.</td></tr>
+            <tr><th scope="row">Desvio padrão do VP</th><td>Dispersão do valor presente aleatório dos benefícios. Está na mesma unidade monetária do benefício.</td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p>Use as abas acima do gráfico para alternar entre três leituras. O texto abaixo do gráfico muda com a aba.</p>
+    <ul>
+        <li><strong>Sobrevivência.</strong> No ano <var>t</var>, a curva mais escura mostra a probabilidade de o status estar vivo. As demais curvas são as vidas individuais. A vida conjunta fica abaixo de todas as vidas, e o último sobrevivente fica acima de todas.</li>
+        <li><strong>Benefícios.</strong> Cada ponto mostra quanto aquele ano contribui para o valor presente esperado na contratação. A soma das contribuições é o prêmio puro único. A extinção do status aparece no ano de ocorrência, e o pagamento do dotal por sobrevivência aparece no vencimento.</li>
+        <li><strong>Reserva.</strong> Em cada aniversário, a reserva é o valor presente esperado dos benefícios futuros menos o dos prêmios futuros, condicionado a o status de referência estar vivo nessa data. A avaliação ocorre antes dos fluxos de sobrevivência e dos prêmios na própria data. No último sobrevivente, estar vivo significa que ao menos uma vida está viva, sem distinguir qual. Na anuidade reversível, o status de referência é a vida conjunta <var>xy</var>. Uma reserva negativa indica que, sob as hipóteses do cálculo, os prêmios futuros esperados superam os benefícios restantes. A reserva só é calculada para datas com probabilidade positiva de o status estar vivo.</li>
+    </ul>
+    <p style="margin-top:12px"><strong>Gráficos interativos.</strong> Passe o mouse sobre um gráfico, ou toque nele no celular. Uma linha vertical acompanha o ano mais próximo, e uma caixa mostra o ano, as idades de todas as vidas e o valor de cada série. Fora da aba Sobrevivência, a caixa traz também a probabilidade de o status estar vivo naquele ano.</p>
+
+    <h3>Memória de cálculo</h3>
+    <p>A tabela tem uma linha por ano de contrato. As colunas são o ano <var>t</var>, as idades de cada vida e a probabilidade <sub><var>t</var></sub><var>p</var> de cada vida estar viva (<sub><var>t</var></sub><var>p</var><sub><var>x</var></sub>, <sub><var>t</var></sub><var>p</var><sub><var>y</var></sub> e assim por diante), contada desde a contratação. Em seguida vêm <sub><var>t</var></sub><var>p</var><sub><var>u</var></sub>, a probabilidade de o status de referência estar vivo no ano <var>t</var>, e <var>q</var><sub><var>u</var>+<var>t</var></sub>, a probabilidade de o status se extinguir no ano seguinte, condicionada a estar vivo na data. As colunas de VPA mostram as contribuições de cada ano para os benefícios e para os prêmios unitários, e a última coluna traz a reserva na data da linha.</p>
+
+    <h3>Comparar status</h3>
+    <p>Esse painel recalcula o mesmo contrato sob cada status possível e para cada vida isolada, mostrando o prêmio único, o prêmio por período e o desvio padrão do VP. As duas últimas linhas somam os valores dos status, de <var>k</var> = 1 a <var>n</var>, e os valores das vidas isoladas. Como o valor esperado é linear na probabilidade de sobrevivência, as duas somas são iguais, e o painel mostra a diferença entre elas, que deve ser zero. Com duas vidas, essa é a relação A<sub><var>xy</var></sub> + A<sub><span class="ov"><var>xy</var></span></sub> = A<sub><var>x</var></sub> + A<sub><var>y</var></sub>.</p>
+    <p>Na anuidade reversível, o painel compara a renda de <var>y</var> isolada, a renda de vida conjunta <var>xy</var> e a diferença entre as duas, que deve coincidir com a anuidade reversível calculada. Os valores por vida isolada exigem que cada tábua cubra o horizonte do contrato. Quando isso não ocorre, a linha mostra uma mensagem no lugar dos valores.</p>
+
+    <h3>Analogia com circuitos elétricos</h3>
+    <p>O painel <strong>Analogia com circuitos elétricos</strong> mostra o status como um circuito. Cada vida é uma chave, fechada enquanto a pessoa vive e aberta depois da morte, e a lâmpada representa o status: acesa enquanto ele está vivo. O desenho muda com o status e com o número de vidas escolhidos nas hipóteses do contrato, e cada vida mantém a mesma cor do gráfico.</p>
+    <div class="table">
+    <table>
+        <thead><tr><th>Status</th><th>Circuito</th><th>A lâmpada apaga quando</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Vida conjunta</th><td>Chaves em série.</td><td>a primeira chave abre: <var>T</var><sub><var>u</var></sub> = mín(<var>T</var><sub><var>x</var></sub>, <var>T</var><sub><var>y</var></sub>, …).</td></tr>
+            <tr><th scope="row">Último sobrevivente</th><td>Chaves em paralelo, uma por vida.</td><td>a última chave abre: <var>T</var><sub><var>u</var></sub> = máx(<var>T</var><sub><var>x</var></sub>, <var>T</var><sub><var>y</var></sub>, …).</td></tr>
+            <tr><th scope="row">Ao menos <var>k</var> vivas de <var>n</var></th><td>Ramos em paralelo, um para cada combinação de <var>k</var> vidas, com as <var>k</var> chaves do ramo em série.</td><td>a <var>n</var> − <var>k</var> + 1-ésima chave abre. Cada vida aparece em vários ramos, e abrir uma chave abre todas as suas cópias.</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p>O painel sorteia um tempo de vida para cada pessoa pela tábua (DUO dentro do ano) e responde à pergunta central: quando o status falha?</p>
+    <ul>
+        <li><strong>Faixa dourada.</strong> Informa o instante <var>T</var><sub><var>u</var></sub>, qual morte causa a falha e as idades nesse momento.</li>
+        <li><strong>Linha do tempo.</strong> Tem uma barra por vida, até a morte, e uma barra do <strong>Status (lâmpada)</strong>, dourada até <var>T</var><sub><var>u</var></sub> e cinza depois, com um X marcando a falha.</li>
+        <li><strong>Tempo t.</strong> Mova o controle deslizante, arraste na linha do tempo ou use as setas do teclado (Início e Fim vão às pontas). As chaves abrem na data de cada morte e a lâmpada apaga em <var>T</var><sub><var>u</var></sub>.</li>
+        <li><strong>Clicar em uma chave</strong> leva o cursor ao instante da morte daquela vida, e funciona também com Tab e Enter. Se a morte sorteada de uma vida cair depois do fim da tábua, o cursor vai ao fim dos dados dela.</li>
+        <li><strong>Reproduzir</strong> anima as mortes e pausa quando a lâmpada apaga. <strong>Ir à falha</strong> leva o cursor direto a <var>T</var><sub><var>u</var></sub>. <strong>Sortear de novo</strong> faz outro sorteio, e a <strong>Semente</strong> reproduz o mesmo.</li>
+        <li><strong>Cronologia.</strong> Lista cada morte, a idade em que ocorre e o efeito sobre a lâmpada, destacando a linha da falha. Com tábua aberta, uma morte sorteada depois do fim dos dados aparece como “além dos dados”, e o status pode não falhar nesse sorteio.</li>
+        <li><strong>Tabela-verdade.</strong> Lista todas as combinações de chaves abertas e fechadas, com a probabilidade de cada uma no tempo <var>t</var>, e destaca a combinação atual. A soma das linhas com a lâmpada acesa é <sub><var>t</var></sub><var>p</var><sub><var>u</var></sub>.</li>
+    </ul>
+    <p>A tabela de probabilidades traz o valor de cada vida e do status em <var>t</var>, calculado pelas tábuas, e a linha <var>P</var>(<var>T</var><sub><var>u</var></sub> ≤ <var>t</var>) = 1 − <sub><var>t</var></sub><var>p</var><sub><var>u</var></sub>, a chance de o status já ter falhado até <var>t</var>. A fórmula correspondente é o produto das probabilidades na série, 1 − Π(1 − <sub><var>t</var></sub><var>p</var><sub><var>i</var></sub>) no paralelo e a distribuição do número de sobreviventes nos demais casos. O valor de <sub><var>t</var></sub><var>p</var><sub><var>u</var></sub> é o mesmo da coluna correspondente da Memória de cálculo. Na anuidade reversível, o circuito mostra o status de referência <var>xy</var>, a faixa informa o período em que a renda a <var>y</var> é paga (de <var>T</var><sub><var>x</var></sub> até <var>T</var><sub><var>y</var></sub>) e uma linha adicional indica se a renda está ativa, isto é, se <var>y</var> está viva e <var>x</var> está morta. No celular, deslize o desenho para os lados para ver a lâmpada.</p>
+</section>
+
+<section id="simulacao">
+    <h2>4. Simule o status e confira o cálculo</h2>
+    <ol>
+        <li>Escolha tábuas que encerrem em <var>q</var><sub><var>x</var></sub> = 1 para todas as vidas. Com tábuas abertas, a simulação mostra uma mensagem de erro.</li>
+        <li>Em <strong>Simulação do status</strong>, mantenha <strong>10.000</strong> como <strong>Tamanho da amostra</strong> e <strong>123</strong> como <strong>Semente</strong>, ou informe valores próprios. O tamanho permitido vai de 10 a 50.000 observações.</li>
+        <li>Clique em <strong>Gerar amostra</strong>. Para cada observação, o painel sorteia, de forma independente, o tempo futuro de vida de cada pessoa: o número de anos completos até o óbito, pela tábua, mais uma fração uniforme do ano. O status se extingue na morte de ordem <var>n</var> − <var>k</var> + 1. Em seguida, o painel calcula o valor presente dos benefícios do contrato nessa observação. A mesma combinação de tábuas, idades, tamanho e semente reproduz a amostra.</li>
+        <li>Na tabela <strong>Conferência entre cálculo exato e simulação</strong>, compare a média do VP dos benefícios, o desvio padrão do VP e o tempo médio até a extinção do status com os valores exatos. O <strong>erro padrão</strong> mostra a precisão esperada da média simulada. Diferenças de um ou dois erros padrão são normais, e trocar a semente mostra essa variação.</li>
+        <li>Observe os dois gráficos. O primeiro compara a sobrevivência empírica do status (tracejada) com a exata. O segundo é o histograma do valor presente dos benefícios, com uma linha vertical no prêmio puro único exato. Em produtos cujo benefício depende de um evento raro, muitas observações têm valor presente igual a zero. Passe o mouse para ver a diferença entre as curvas em cada tempo e o número de observações de cada faixa.</li>
+        <li>Use <strong>Baixar amostra CSV</strong> para exportar as observações, com as colunas <code>observacao</code>, <code>semente</code>, <code>tempo_futuro_x</code>, <code>tempo_futuro_y</code> e as demais vidas, <code>tempo_extincao_status</code> e <code>vp_beneficios</code>.</li>
+    </ol>
+    <p style="margin-top:12px">A tabela e os gráficos refletem o contrato no momento em que a amostra foi gerada. Se as vidas ou o status mudarem, a amostra é descartada. Se você alterar produto, juros ou prazo, gere a amostra de novo para voltar a comparar com o cálculo exato. Na anuidade reversível, o tempo de extinção do status é o da vida conjunta <var>xy</var>, isto é, a primeira morte entre <var>x</var> e <var>y</var>.</p>
+</section>
+
+<section id="exportar">
+    <h2>5. Exporte e explore outros exemplos</h2>
+    <ul>
+        <li><strong>Baixar CSV</strong>, em <strong>Memória de cálculo</strong>, grava os resultados anuais do contrato. <strong>Baixar amostra CSV</strong> grava as observações simuladas. Ambos usam ponto e vírgula como separador e vírgula decimal. No R, podem ser lidos com <code>read.csv2(arquivo, fileEncoding = "UTF-8-BOM")</code>.</li>
+        <li><strong>Baixar script R</strong> gera um script comentado em R base com o cenário atual: os parâmetros do contrato, as probabilidades <var>q</var><sub><var>x</var></sub> de cada vida e as funções de sobrevivência do status. Abra o arquivo no RStudio e clique em <strong>Source</strong> para executá-lo.</li>
+    </ul>
+    <p style="margin-top:12px">Os botões da barra de exemplos carregam cenários completos. Compare os resultados e troque o status para ver o efeito:</p>
+    <div class="table">
+    <table>
+        <thead><tr><th>Exemplo</th><th>Cenário</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Exemplo 9.11</th><td>Seguro temporário de 5 anos, capital de R$ 100.000, juros de 5% e vida conjunta de duas pessoas na tábua AT 49 MALE, com 37 e 1 ano de idade.</td></tr>
+            <tr><th scope="row">Exemplo 9.10 (2 tábuas)</th><td>Seguro vitalício de R$ 100.000 sobre a vida conjunta de <var>x</var> (AT 49 MALE, 104 anos) e <var>y</var> (AT 2000 FEMALE, 107 anos), a juros de 5%. Mostra a combinação de tábuas diferentes.</td></tr>
+            <tr><th scope="row">Exemplo 9.12 (dotal puro)</th><td>Dotal puro de 6 anos, capital de R$ 100.000, juros de 5%, para a vida conjunta de duas pessoas da AT 49 MALE, com 20 e 25 anos.</td></tr>
+            <tr><th scope="row">Renda do último sobrevivente</th><td>Anuidade vitalícia mensal antecipada de R$ 5.000 por pagamento, juros de 4%, para um homem de 65 anos (AT 2000 MALE) e uma mulher de 62 anos (AT 2000 FEMALE), enquanto ao menos um estiver vivo. O prêmio é um único pagamento anual, na contratação.</td></tr>
+            <tr><th scope="row">Renda reversível</th><td>Anuidade reversível vitalícia mensal de R$ 3.000 por pagamento, juros de 4%, para <var>y</var> (mulher de 57 anos, AT 2000 FEMALE) após a morte de <var>x</var> (homem de 60 anos, AT 2000 MALE). Os prêmios mensais são pagos enquanto os dois estiverem vivos.</td></tr>
+            <tr><th scope="row">Três vidas</th><td>Seguro temporário de 20 anos, capital de R$ 200.000, juros de 5%, para três pessoas (AT 2000 MALE com 40 anos e AT 2000 FEMALE com 38 e 35 anos). O status é <strong>Ao menos 2 vivas de 3</strong>, e o capital é pago na segunda morte. Na analogia com circuitos, ele aparece como três ramos em paralelo, com duas chaves em série em cada um.</td></tr>
+        </tbody>
+    </table>
+    </div>
+    <p>Os resultados dos exemplos do capítulo 9 podem diferir levemente dos obtidos no aplicativo em R Shiny de vida conjunta, que usa as tábuas arredondadas a cinco casas decimais.</p>
+    <p class="note">O painel usa um modelo didático de múltiplas vidas, com vidas independentes, juros constantes e prêmios puros. Seus cálculos não incluem despesas, carregamentos comerciais, dependência entre as vidas nem seguros contingentes, como o que paga apenas se <var>x</var> morrer antes de <var>y</var>.</p>
+</section>
+
+<section id="referencias">
+    <h2>Referências do laboratório</h2>
+    <ul>
+        <li><em>Fundamentos da Matemática Atuarial: vida e pensões</em>, Pires, Marques, Ferreira e Costa (2021), capítulo 9.</li>
+    </ul>
+</section>
+</article>
+</main>
+
+<footer>Portal Halley · Matemática atuarial</footer>
+<div style="padding:16px;text-align:center"><a href="index.html">← Voltar ao laboratório</a> · <a href="guia-pwa.html">Guia de instalação</a></div></body>
+</html>
