@@ -216,8 +216,15 @@ footer {
 #sampleForm {margin-top:12px;align-items:end}
 #sampleForm input {width:140px}
 #sampleChart {margin-top:12px}
+/* Consulta interativa dos gráficos e link de retorno. */
+.halley-return {display:inline-block;margin-top:14px;padding:8px 13px;border:1px solid #ffbc13;border-radius:7px;color:#002244;background:#ffbc13;font-weight:700;text-decoration:none;font-size:14px}
+.halley-return:hover {background:#ffcf55;color:#002244}
+.halley-chart-tip {position:fixed;z-index:1000;pointer-events:none;background:#fff;color:#263746;border:1px solid #b8c8d5;border-radius:8px;padding:9px 12px;box-shadow:0 4px 14px #002b5525;font:13px/1.5 system-ui,sans-serif;max-width:calc(100vw - 16px)}
+.halley-chart-tip strong {display:block;margin-bottom:4px;color:#003366}
+.halley-tooltip-dot {display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+@media print {.halley-return,.halley-chart-tip {display:none!important}}
 </style></head>
-<body><header class="hero-section"><div class="eyebrow">Matemática atuarial · Vida e pensões</div><h1>Produtos Atuariais</h1><p>Explore como a mortalidade, os juros e o calendário de pagamentos afetam seguros de vida, anuidades e reservas.</p></header>
+<body><header class="hero-section"><div class="eyebrow">Matemática atuarial · Vida e pensões</div><h1>Produtos Atuariais</h1><p>Explore como a mortalidade, os juros e o calendário de pagamentos afetam seguros de vida, anuidades e reservas.</p><a class="halley-return" href="https://www.portalhalley.org/interfaces.html">← Voltar às interfaces de cálculo</a></header>
 <main>
 <aside class="panel card-atuaria controls">
 <h2 class="section-title">Hipóteses do contrato</h2>
@@ -430,6 +437,87 @@ const chartConfig={
   survival:['Curva de sobrevivência','Probabilidade percentual de estar vivo após t anos.','p','Aos t anos de contrato, a altura da curva é a probabilidade de chegar à idade x + t, dado que a pessoa estava viva aos x anos. A curva começa em 100% e diminui, a cada ano, pela parcela que morre naquele intervalo. Os segmentos entre idades inteiras correspondem à hipótese de distribuição uniforme dos óbitos. O gráfico mostra o horizonte do contrato.'],
   benefit:['Valor presente dos benefícios','Contribuição de cada ano ao VPA dos benefícios, em R$.','b','Cada ponto representa a contribuição daquele ano ao valor presente esperado na contratação. O cálculo pondera o benefício pela probabilidade de pagamento e pelo desconto até a data inicial. A soma dos pontos é o prêmio puro único. No dotal, o pagamento por sobrevivência aparece no vencimento.']
 };
+// Interação dos gráficos: consulta dos pontos já calculados, sem alterar o modelo.
+const hoverTimeFormat = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+function enableChartHover(svg, points, series, bounds, x, y, timeLabel) {
+  const ns='http://www.w3.org/2000/svg';
+  function make(tag, attrs) {
+    const node=document.createElementNS(ns,tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    return node;
+  }
+  let tip=document.getElementById(svg.id+'HoverTip');
+  if(!tip) {
+    tip=document.createElement('div');
+    tip.id=svg.id+'HoverTip';
+    tip.className='halley-chart-tip';
+    tip.hidden=true;
+    tip.setAttribute('role','tooltip');
+    document.body.append(tip);
+  }
+  tip.hidden=true;
+  const overlay=make('g',{'pointer-events':'none',visibility:'hidden','aria-hidden':'true'});
+  const guide=make('line',{y1:bounds.top,y2:bounds.bottom,stroke:'#647585','stroke-width':1,'stroke-dasharray':'4 4'});
+  overlay.append(guide);
+  const markers=series.map(s=>{
+    const marker=make('circle',{r:4.5,fill:s.color,stroke:'#fff','stroke-width':1.5});
+    overlay.append(marker);return marker;
+  });
+  svg.append(overlay);
+  let selected=0;
+  function hide(){tip.hidden=true;overlay.setAttribute('visibility','hidden');}
+  function show(index, clientX, clientY){
+    if(!points.length)return;
+    selected=Math.max(0,Math.min(points.length-1,index));
+    const t=points[selected], px=x(t);
+    guide.setAttribute('x1',px);guide.setAttribute('x2',px);
+    overlay.setAttribute('visibility','visible');
+    const title=document.createElement('strong');
+    title.textContent=timeLabel+': '+hoverTimeFormat.format(t)+' anos';
+    tip.replaceChildren(title);
+    series.forEach((s,i)=>{
+      const value=s.values[selected], marker=markers[i];
+      marker.setAttribute('visibility',Number.isFinite(value)?'visible':'hidden');
+      if(!Number.isFinite(value))return;
+      marker.setAttribute('cx',px);marker.setAttribute('cy',y(value));
+      const row=document.createElement('div');
+      const dot=document.createElement('span');
+      dot.className='halley-tooltip-dot';dot.style.backgroundColor=s.color;
+      row.append(dot,document.createTextNode(s.name+': '+s.format(value)));
+      tip.append(row);
+    });
+    tip.hidden=false;
+    const rect=tip.getBoundingClientRect();
+    tip.style.left=Math.max(8,Math.min(innerWidth-rect.width-8,clientX+14))+'px';
+    tip.style.top=Math.max(8,Math.min(innerHeight-rect.height-8,clientY+14))+'px';
+  }
+  function pointer(e) {
+    const transform=svg.getScreenCTM();
+    if(!transform||!points.length){hide();return;}
+    const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;
+    const q=point.matrixTransform(transform.inverse());
+    if(q.x<bounds.left||q.x>bounds.right||q.y<bounds.top||q.y>bounds.bottom){hide();return;}
+    // Seleciona a abscissa amostrada mais próxima (sem interpolar valores).
+    let nearest=0;
+    for(let i=1;i<points.length;i++)if(Math.abs(x(points[i])-q.x)<Math.abs(x(points[nearest])-q.x))nearest=i;
+    show(nearest,e.clientX,e.clientY);
+  }
+  svg.onpointermove=pointer;
+  svg.onpointerdown=pointer;
+  svg.onpointerleave=hide;
+  svg.onpointercancel=hide;
+  svg.onblur=hide;
+  svg.setAttribute('tabindex','0');
+  svg.onkeydown=e=>{
+    if(e.key==='Escape'){hide();return;}
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const next=e.key==='Home'?0:e.key==='End'?points.length-1:selected+(e.key==='ArrowLeft'?-1:1);
+    const r=svg.getBoundingClientRect();
+    show(next,r.left+r.width/2,r.top+8);
+  };
+}
+
 function renderChart(){
   const [title,note,key,explanation]=chartConfig[view];
   $('chartExplanation').textContent=explanation;
@@ -455,6 +543,9 @@ function renderChart(){
   const dots=values.map(([t,b])=>`<circle class="dot" cx="${x(t)}" cy="${y(b)}" r="${values.length>55?2:3.4}"><title>Ano ${t} · ${view==='survival'?num(b)+'%':money(b)}</title></circle>`).join('');
   const shading=view==='survival'? `<polygon class="area" points="${x(values[0][0])},${y(0)} ${path} ${x(values.at(-1)[0])},${y(0)}"/>`:'';
   $('chart').innerHTML=`${shading}${horizontal}${vertical}<line class="axis" x1="119" x2="729" y1="${y(0)}" y2="${y(0)}"/><polyline class="line" points="${path}"/>${dots}<text x="424" y="264" text-anchor="middle">Anos desde a contratação</text>`;
+  enableChartHover($('chart'),values.map(([t])=>t),[
+    {name:title,color:'#003366',values:values.map(([,b])=>b),format:view==='survival'?b=>num(b)+'%':money}
+  ],{left:119,right:729,top:29,bottom:223},x,y,'Tempo desde a contratação');
 }
 function renderComparison(){
   const alt=$('compare').value;
@@ -812,15 +903,21 @@ function renderFits(times) {
   }).join('');
   const points=Array.from({length:181},(_,j)=>j*max/180);
   let count=0;
+  const empiricalValues=[];
   const empirical=points.map(t=>{
     while(count<n && sorted[count]<=t) count++;
+    empiricalValues.push(1-count/n);
     return [x(t),y(1-count/n)].join(',');
   }).join(' ');
   const colors=['#003366','#a64000','#007759','#7840a0'];
   const names=['Empírica',...fits.map(f=>f.name)];
-  const lines=[empirical,...fits.map(f=>points.map(t=>[x(t),y(f.survival(t))].join(',')).join(' '))];
+  const fitValues=fits.map(f=>points.map(t=>f.survival(t)));
+  const lines=[empirical,...fitValues.map(values=>points.map((t,i)=>[x(t),y(values[i])].join(',')).join(' '))];
   $('sampleChart').innerHTML=grid+lines.map((d,j)=>`<polyline points="${d}" fill="none" stroke="${colors[j]}" stroke-width="${j===0?3:2}" ${j===0?'stroke-dasharray="5 4"':''}/><text x="${85+155*j}" y="282" style="fill:${colors[j]}">${names[j]}</text>`).join('')+
     '<text x="390" y="257" text-anchor="middle">Tempo futuro de vida (anos)</text>';
+  enableChartHover($('sampleChart'),points,[empiricalValues,...fitValues].map((values,j)=>({
+    name:names[j],color:colors[j],values,format:v=>num(100*v)+'%'
+  })),{left:96,right:710,top:32,bottom:217},x,y,'Tempo futuro de vida');
 }
 
 $('sampleForm').addEventListener('submit',event=>{
